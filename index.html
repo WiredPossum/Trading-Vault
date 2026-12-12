@@ -28,13 +28,21 @@ textarea{resize:vertical}details summary{cursor:pointer;user-select:none}.sp{dis
 .tc{border-top:4px solid}#md{position:fixed;inset:0;background:#000b;overflow:auto;z-index:20;padding:4vh 12px}.mbox{max-width:760px;margin:0 auto}
 html[data-theme=light]{--vid:#4a5ce0;--aud:#c76a00;--bg:#f3f5fb;--gl:#cdd8ff99;--card:#fff;--c2:#f1f4fb;--line:#e0e5f2;--tx:#182036;--mu:#69738f;--sh:0 6px 18px #2a3a7016;color-scheme:light}
 html[data-theme=dark]{--vid:#8fa0ff;--aud:#ffae5c;--bg:#0b1020;--gl:#22306a66;--card:#151c33;--c2:#10162b;--line:#273050;--tx:#eef1fb;--mu:#8e99b8;--sh:0 8px 24px #0005;color-scheme:dark}
+.note{background:color-mix(in srgb,var(--wn) 13%,transparent);border-left:4px solid var(--wn);border-radius:8px;padding:10px 14px;margin:10px 0;white-space:pre-wrap;font-size:14.5px}
+.warn{background:color-mix(in srgb,var(--wn) 16%,transparent);border:1px solid var(--wn);border-radius:10px;padding:10px 14px;margin:8px 0}.warn.er{background:color-mix(in srgb,var(--er) 16%,transparent);border-color:var(--er)}
+.sheet{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.sheet>*{border:0!important;border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;margin:0}
+.sheet>b{background:var(--c2);color:var(--mu);font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;padding:5px 10px}
+.sheet>input,.sheet>select,.sheet>textarea{background:var(--card);padding:9px 10px}.sheet>*:focus{outline:2px solid var(--ac);outline-offset:-2px;box-shadow:none}
+.s2{grid-column:span 2}.s3{grid-column:span 3}@media(max-width:700px){.sheet{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet .s2,.sheet .s3{grid-column:span 2}}
+.st{color:var(--line);transition:.1s}.st.on,.st:hover{color:var(--wn)}
 </style></head><body>
 <div id="lock"><div class="card"><h2>MEGA Vault</h2><p class="mu" id="lt">Enter your passphrase to decrypt your data.</p>
 <input id="pw" type="password" placeholder="Passphrase" autocomplete="off"><input id="pw2" type="password" placeholder="Repeat passphrase" hidden autocomplete="off">
 <button style="width:100%;margin-top:6px" onclick="unlock()">Unlock</button><p id="lm" class="mu" style="color:var(--er)"></p>
 <p class="mu">Have a backup file from another device? <label style="color:var(--ac);cursor:pointer">Import it<input type="file" hidden accept=".json" onchange="imp(this)"></label></p></div></div>
 
-<div id="md" hidden onclick="if(event.target===this){tOpen=null;tid=null;R()}"></div><div id="app" hidden><div class="wrap">
+<div id="md" hidden onclick="if(event.target===this){tOpen=null;tid=null;tdone=null;R()}"></div><div id="app" hidden><div class="wrap">
 <div class="sp"><h1>MEGA Vault</h1><div><button class="g" id="th" onclick="setTh(curTh()==='dark'?'light':'dark')"></button> <button class="g" onclick="exp()">Export backup</button> <button class="g" onclick="location.reload()">Lock</button></div></div>
 <nav id="nav"><button data-v="dash" class="on">Dashboard</button><button data-v="trades">Trades</button><button data-v="files">Links</button><button data-v="acc">Accounts</button>
 <span class="mu" style="margin-left:auto">Default expiry: <input id="days" type="number" min="1" style="width:64px" onchange="S.days=+this.value||7;save();R()"> days · from <select id="base" onchange="S.base=this.value;save();R()"><option value="mega">MEGA creation date</option><option value="added">date I added it</option></select></span></nav>
@@ -69,10 +77,12 @@ const used=id=>S.files.filter(f=>f.acc===id).reduce((a,f)=>a+f.size,0),
  badge=f=>{const d=left(f);return d<=0?'<span class="pill er">EXPIRED</span>':d<=2?`<span class="pill wn">${d}d left</span>`:`<span class="pill ok">${d}d left</span>`},
  accOf=id=>S.accounts.find(a=>a.id===id);
 
-function R(){$('#br').innerHTML=S.browsers.map(b=>`<option value="${esc(b)}">`).join('');$('#pl').innerHTML=S.places.map(b=>`<option value="${esc(b)}">`).join('');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));try{$('#v').innerHTML=({dash:dashAll,trades:trd,acc:accs,files})[view]()}catch(e){$('#v').innerHTML=`<div class="card"><b>Something went wrong showing this tab.</b><p class="mu">${esc(e.message)}</p></div>`}const m=$('#md'),te=tradeOf(tid),t=tradeOf(tOpen);m.hidden=!(te||t);m.innerHTML=te?`<div class="mbox card"><div class="sp" style="margin-bottom:6px"><h3>Edit trade</h3><button class="g" onclick="tid=null;R()">Close ✕</button></div>${tform(te,6)}</div>`:t?`<div class="mbox"><div class="sp" style="margin-bottom:10px"><span class="mu">Trade details</span><button class="g" style="background:var(--card)" onclick="tOpen=null;R()">Close ✕</button></div>${tcard(t,true)}</div>`:''}
-addEventListener('keydown',e=>{if(e.key==='Escape'&&(tOpen||tid)){tOpen=null;tid=null;R()}});
+function R(){chkOver();$('#br').innerHTML=S.browsers.map(b=>`<option value="${esc(b)}">`).join('');$('#pl').innerHTML=S.places.map(b=>`<option value="${esc(b)}">`).join('');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));try{$('#v').innerHTML=({dash:dashAll,trades:trd,acc:accs,files})[view]()}catch(e){$('#v').innerHTML=`<div class="card"><b>Something went wrong showing this tab.</b><p class="mu">${esc(e.message)}</p></div>`}const m=$('#md'),nw=tid==='new',te=nw?{date:today(),stage:'A',init:'Me',rating:''}:tradeOf(tid),t=tradeOf(tOpen),dn=tradeOf(tdone);m.hidden=!(te||t||dn);
+m.innerHTML=dn?doneBox(dn):te?`<div class="mbox card" style="max-width:940px"><div class="sp" style="margin-bottom:10px"><h3>${nw?'New trade':'Edit trade'}</h3><button class="g" onclick="tid=null;R()">Close ✕</button></div>${tform(te,6)}</div>`:t?`<div class="mbox"><div class="sp" style="margin-bottom:10px"><span class="mu">Trade details</span><button class="g" style="background:var(--card)" onclick="tOpen=null;R()">Close ✕</button></div>${tcard(t,true)}</div>`:''}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&(tOpen||tid||tdone)){tOpen=null;tid=null;tdone=null;R()}});
 
-function dashAll(){return tradeDash()+'<h3 style="margin:18px 0 8px">Storage</h3>'+dash()}function dash(){const A=S.accounts,tot=A.reduce((a,x)=>a+x.total*GB,0),us=A.reduce((a,x)=>a+used(x.id),0),p=tot?us/tot*100:0,C=2*Math.PI*40,
+function dashAll(){return `<div class="sp" style="margin-bottom:12px"><button onclick="newT()" style="padding:11px 20px;font-size:15px">＋ New trade</button></div>`+S.accounts.map(a=>ovr(a,1)).join('')+tradeDash()+'<h3 style="margin:18px 0 8px">Storage</h3>'+dash()}
+function dash(){const A=S.accounts,tot=A.reduce((a,x)=>a+x.total*GB,0),us=A.reduce((a,x)=>a+used(x.id),0),p=tot?us/tot*100:0,C=2*Math.PI*40,
  exp=S.files.filter(f=>left(f)<=2).length,by={};
  A.forEach(a=>{(by[a.browser]=by[a.browser]||{u:0,t:0});by[a.browser].u+=used(a.id);by[a.browser].t+=a.total*GB});
  const soon=[...S.files].sort((a,b)=>exd(a)-exd(b)).slice(0,6);
@@ -92,16 +102,17 @@ function dashAll(){return tradeDash()+'<h3 style="margin:18px 0 8px">Storage</h3
 function accs(){const e=S.accounts.find(a=>a.id===editId)||{},A=S.accounts;
  return `<div class="card"><h3>${e.id?'Edit account':'Add account'}</h3><div class="row">
  <input id="ae" placeholder="Email" value="${esc(e.email)}"><input id="ap" placeholder="Password" value="${esc(e.pw)}">
- <input id="ab" list="br" placeholder="Browser / profile" value="${esc(e.browser)}">
+ <input id="ab" list="br" placeholder="Browser / profile (type to add)" value="${esc(e.browser)}">
  <select id="apl">${['Free','Pro Lite','Pro I','Pro II','Pro III','Other'].map(x=>`<option${e.plan===x?' selected':''}>${x}</option>`).join('')}</select>
  <input id="at" type="number" placeholder="Total GB" value="${e.total??20}"><input id="ad" type="date" value="${e.created||''}" title="Date created">
+ ${e.over?`<label class="mu">Over limit since<input id="ao" type="date" value="${ymd(new Date(e.over))}"></label>`:''}
  <button onclick="saveAcc()">${e.id?'Save':'Add'}</button></div></div>
  <div class="grid" style="margin-top:12px">${A.map(a=>{const u=used(a.id),q=a.total?u/(a.total*GB)*100:0;return `<div class="card"><div class="sp"><b>${esc(a.email)}</b><span class="pill">${esc(a.plan)}</span></div>
- <div class="mu" style="margin:4px 0 10px">📍 ${esc(a.browser)}<br>Created ${dt(a.created)} · ${S.files.filter(f=>f.acc===a.id).length} links</div>
+ <div class="mu" style="margin:4px 0 10px">📍 ${esc(a.browser)}<br>Created ${dt(a.created)} · ${S.files.filter(f=>f.acc===a.id).length} links</div>${ovr(a)}
  <div class="bar"><i class="${cls(q)}" style="width:${Math.min(100,q)}%"></i></div><div class="sp mu" style="margin-top:4px"><span>${fb(u)} used · ${q.toFixed(1)}%</span><span>${fb(Math.max(0,a.total*GB-u))} free</span></div>
  <div class="row"><button class="g" onclick="pwShow(this,'${a.id}')">Show password</button><button class="g" onclick="navigator.clipboard.writeText(accOf('${a.id}').pw)">Copy</button><button class="g" onclick="editId='${a.id}';R()">Edit</button><button class="d" onclick="delAcc('${a.id}')">Delete</button></div></div>`}).join('')||'<p class="mu">Add your first account above.</p>'}</div>`}
 function pwShow(b,id){b.textContent=b.textContent==='Show password'?accOf(id).pw||'(empty)':'Show password';b.className=b.textContent==='Show password'?'g':'g pw'}
-async function saveAcc(){addOpt('browsers',$('#ab').value);const o={email:$('#ae').value.trim(),pw:$('#ap').value,browser:$('#ab').value.trim()||'Unknown',plan:$('#apl').value,total:+$('#at').value||20,created:$('#ad').value};if(!o.email)return;
+async function saveAcc(){addOpt('browsers',$('#ab').value);const o={email:$('#ae').value.trim(),pw:$('#ap').value,browser:$('#ab').value.trim()||'Unknown',plan:$('#apl').value,total:+$('#at').value||20,created:$('#ad').value},ao=$('#ao');if(!o.email)return;if(ao&&ao.value)o.over=new Date(ao.value+'T00:00:00').getTime();
  if(editId)Object.assign(accOf(editId),o);else S.accounts.push({id:uid(),...o});editId=null;await save();R()}
 async function delAcc(id){if(!confirm('Delete this account and all its links?'))return;S.accounts=S.accounts.filter(a=>a.id!==id);S.files=S.files.filter(f=>f.acc!==id);await save();R()}
 
@@ -110,7 +121,7 @@ function files(){const opts=S.accounts.map(a=>`<option value="${a.id}">${esc(a.e
  return `<div class="card"><h3>Add MEGA link</h3><div class="row"><input id="fu" placeholder="Paste MEGA file or folder link" style="flex:3 1 300px"><select id="fa">${opts}</select><select id="ft"><option value="">No trade</option>${S.trades.map(t=>`<option value="${t.id}">${esc(t.trader)} · ${dt(t.date+'T00:00:00')}</option>`).join('')}</select><input id="fc" type="date" title="Custom expiry (optional)"><button onclick="addFile()">Fetch &amp; add</button></div><p id="fm" class="mu"></p></div>
  <div class="card sc" style="margin-top:12px"><div class="sp"><h3>Links (${L.length})</h3><select onchange="filt=this.value;R()"><option value="">All accounts</option>${S.accounts.map(a=>`<option value="${a.id}"${filt===a.id?' selected':''}>${esc(a.email)}</option>`).join('')}</select></div>
  <table><tr><th>Name</th><th>Account</th><th>Size</th><th>Created on MEGA</th><th>Expires</th><th>Custom expiry</th><th></th></tr>
- ${L.map(f=>`<tr><td><a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.name)}</a>${chips(f)}</td>
+ ${L.map(f=>`<tr><td><a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(parse(f.name).show||f.name)}</a> <a href="#" title="Copy MEGA link" onclick="cpF(this,'${f.id}');return false">📋</a>${chips(f)}</td>
  <td><select onchange="setF('${f.id}','acc',this.value)">${S.accounts.map(a=>`<option value="${a.id}"${a.id===f.acc?' selected':''}>${esc(a.email)}</option>`).join('')}</select><div class="mu">${esc(accOf(f.acc)?.browser||'')}</div></td>
  <td>${fb(f.size)}</td><td>${dt(f.mdate)}</td><td>${dt(exd(f))} ${badge(f)}<div class="mu">${f.custom?'custom date':'from '+(S.base!=='added'&&f.mdate?'MEGA date':'date added')}</div></td>
  <td><input type="date" value="${f.custom||''}" onchange="setF('${f.id}','custom',this.value)"></td>
@@ -129,7 +140,7 @@ function setTh(t){document.documentElement.dataset.theme=t;try{localStorage.setI
 try{const s=localStorage.getItem('mv.theme');if(s)document.documentElement.dataset.theme=s}catch{}lbl();
 function mig(){S.base=S.base||'mega';S.trades=S.trades||[];S.places=S.places||['Encora/Email','Discord','Reddit','Tumblr'];S.browsers=S.browsers||['Chrome (personal profile)','Zen (1)','Helium (private profile)'];S.accounts.forEach(a=>addOpt('browsers',a.browser))}
 function addOpt(k,v){v=(v||'').trim();if(v&&!S[k].some(x=>x.toLowerCase()===v.toLowerCase()))S[k].push(v)}
-let tF='',tq='',tid=null,tOpen=null,tV='cards';
+let tF='',tq='',tid=null,tOpen=null,tV='cards',tdone=null,rr=0;
 const ST=[['A','Inquiry sent','#d9ead3','#274e13'],['B','Pending my links','#b6c99a','#1f3a12'],['C',"Awaiting trader's links",'#6f7f62','#fff'],['D','Completed','#e3e3e3','#333'],['E','No response','#3a3a3a','#fff'],['F','Failed','#f4c7c3','#a61c1c']],
  stOf=k=>ST.find(s=>s[0]===k)||ST[0],stS=k=>`background:${stOf(k)[2]};color:${stOf(k)[3]}`,
  PC={'Encora/Email':['#b86b77','#fff'],Discord:['#a14f5a','#fff'],Reddit:['#7a5c5c','#fff'],Tumblr:['#d9a7ad','#4a2a2f']},
@@ -140,7 +151,9 @@ const ST=[['A','Inquiry sent','#d9ead3','#274e13'],['B','Pending my links','#b6c
  tradeOf=id=>S.trades.find(t=>t.id===id),fileOf=id=>S.files.find(f=>f.id===id),
  ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),today=()=>ymd(new Date());
 function parse(n){let m=n.match(/^(.+?)['’]s Trade$/i);if(m)return{trader:m[1].trim()};m=n.match(/\{e-(\d+)\}\s*$/);if(!m)return{};const p=n.replace(/\s*-?\s*\{e-\d+\}\s*$/,'').split(' - ').map(s=>s.trim());return{show:p[0],tour:p[1],date:p[2],master:p[3],kind:p[4],gift:p[5],eid:m[1]}}
-function chips(f){return chips0(f)+(f.recs&&f.recs.length?recBox(f,1):'')}function chips0(f){const p=parse(f.name),t=S.trades.filter(x=>x.files.includes(f.id));return `<div class="mu">${[p.tour,p.date,p.master,p.kind,p.gift,p.eid&&'e-'+p.eid].filter(Boolean).map(esc).join(' · ')}</div>${t.map(x=>`<span class="pill" style="margin:2px 2px 0 0">🤝 ${esc(x.trader)}</span>`).join('')}`}
+function kk(p){const k=/^(video|audio)$/i.test((p&&p.kind)||'')?p.kind.toLowerCase():'';return k?`<span class="vk ${k}">${KB[k]}</span>`:''}
+function recsOf(f){return f.recs&&f.recs.length?f.recs:(parse(f.name).eid?[f]:[])}
+function chips(f){const p=parse(f.name),t=S.trades.filter(x=>x.files.includes(f.id));return (p.eid?`${kk(p)}<a class="vk" style="background:var(--c2)" href="https://encora.it/recordings/${p.eid}" target="_blank" rel="noopener noreferrer">Encora ↗</a><div class="mu">${[p.tour,p.date,p.master,p.gift].filter(Boolean).map(esc).join(' · ')}</div>`:'')+(f.recs&&f.recs.length?recBox(f,1):'')+t.map(x=>`<span class="pill" style="margin:2px 2px 0 0">🤝 ${esc(x.trader)}</span>`).join('')}
 function tradeDash(){const T=S.trades,open=T.filter(t=>'ABC'.includes(t.stage)),fu=open.filter(t=>ds(t)>=7&&'AC'.includes(t.stage)).sort((a,b)=>ds(b)-ds(a)),pl={};T.forEach(t=>{const k=t.place||'None';pl[k]=(pl[k]||0)+1});
  const bar=(l,c,s)=>`<div style="margin-top:8px"><div class="sp"><span>${l}</span><span class="mu">${c}</span></div><div class="bar"><i style="width:${T.length?c/T.length*100:0}%;${s}"></i></div></div>`;
  return `<div class="grid"><div class="card stat"><span class="mu">Trades</span><b>${T.length}</b></div><div class="card stat"><span class="mu">Open (A–C)</span><b>${open.length}</b></div><div class="card stat"><span class="mu">Completed</span><b style="color:var(--ok)">${T.filter(t=>t.stage==='D').length}</b></div><div class="card stat"><span class="mu">Follow up (7d+)</span><b style="color:var(--${fu.length?'wn':'ok'})">${fu.length}</b></div></div>
@@ -158,26 +171,29 @@ function lines(s,have){return items(s).map(i=>{const id=((i.url||'').match(/reco
 function sec(l,s,have){const L=items(s).filter(i=>!i.h),v=L.filter(i=>i.k==='video').length,a=L.filter(i=>i.k==='audio').length;
  return `<div class="sh">${l} <span class="pill">${L.length}</span>${v?`<span class="vk video" style="margin:0">🎬 ${v}</span>`:''}${a?`<span class="vk audio" style="margin:0">🎧 ${a}</span>`:''}</div>${L.length?lines(s,have):'<div class="mu">Nothing listed</div>'}`}
 const lk=s=>esc(s).replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${u.length>45?u.slice(0,45)+'…':u}</a>`);
-function tcard(t,all){const fl=t.files.map(fileOf).filter(Boolean),av=S.files.filter(f=>!t.files.includes(f.id)),have=new Set(fl.flatMap(f=>(f.recs||[]).map(r=>parse(r.name).eid)));
+function tcard(t,all){const fl=t.files.map(fileOf).filter(Boolean),av=S.files.filter(f=>!t.files.includes(f.id)),have=new Set(fl.flatMap(f=>recsOf(f).map(r=>parse(r.name).eid)));
  return `<div class="card tc" style="border-top-color:${stOf(t.stage)[2]}"><div class="sp"><h3>${esc(t.trader)}</h3><select style="${stS(t.stage)};border:0;border-radius:20px;font-weight:700" onchange="setT('${t.id}','stage',this.value)">${ST.map(s=>`<option value="${s[0]}"${t.stage===s[0]?' selected':''}>${s[0]} - ${s[1]}</option>`).join('')}</select></div>
  <div class="mu" style="margin:8px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center">${pill(t.place||'No place',plS(t.place||''))}<span>${dt(t.date+'T00:00:00')}</span><span>· started by ${esc(t.init)}</span>${dsb(t)}${stars(t.rating)}</div>
+ ${t.notes?`<div class="note"><b>📝 Notes</b><br>${lk(t.notes)}</div>`:''}
  ${t.want||t.offer?`<div class="two"><div>${sec('I want',t.want)}</div><div>${sec('Trader wants',t.offer,have)}</div></div>`:''}
- ${t.notes?`<div class="sh">Notes</div><div style="white-space:pre-wrap;color:var(--mu)">${lk(t.notes)}</div>`:''}
  ${t.list||t.gmail?`<div class="sh">Links</div><div>${t.list?`Their list: ${link(t.list)} &nbsp;`:''}${t.gmail?`Gmail: ${link(t.gmail)}`:''}</div>`:''}
- ${fl.length?`<div class="sh">My MEGA links</div>`:''}<div>${fl.map(f=>`<span class="pill" style="margin:2px;font-weight:500">📁 <a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.name.slice(0,40))}</a> · ${fb(f.size)} · 📍${esc(accOf(f.acc)?.browser||'?')} <a href="#" onclick="detach('${t.id}','${f.id}');return false">✕</a></span>`).join('')}</div>${fl.map(f=>f.recs&&f.recs.length?recBox(f):'').join('')}
- <div class="row"><select id="at_${t.id}"><option value="">Attach existing link…</option>${av.map(f=>`<option value="${f.id}">${esc(f.name.slice(0,50))}</option>`).join('')}</select><button class="g" onclick="attach('${t.id}')">Attach</button><button class="g" onclick="tid='${t.id}';tOpen=null;R()">Edit</button><button class="d" onclick="delT('${t.id}')">✕</button></div></div>`}
+ ${fl.length?`<div class="sh">My MEGA links</div>`:''}<div>${fl.map(f=>{const q=parse(f.name);return `<span class="pill" style="margin:2px;font-weight:500">📁 <a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc((q.eid?q.show:f.name).slice(0,40))}</a>${kk(q)} · ${fb(f.size)} · 📍${esc(accOf(f.acc)?.browser||'?')} <a href="#" title="Copy link" onclick="cpF(this,'${f.id}');return false">📋</a> <a href="#" onclick="detach('${t.id}','${f.id}');return false">✕</a></span>`}).join('')}</div>${fl.map(f=>f.recs&&f.recs.length?recBox(f):(parse(f.name).eid?recRow(f):'')).join('')}
+ <div class="row"><select id="at_${t.id}"><option value="">Attach existing link…</option>${av.map(f=>`<option value="${f.id}">${esc(f.name.slice(0,50))}</option>`).join('')}</select><button class="g" onclick="attach('${t.id}')">Attach</button>${fl.length?`<button class="g" onclick="cpT(this,'${t.id}')">📋 Copy links</button>`:''}<button class="g" onclick="tid='${t.id}';tOpen=null;R()">Edit</button><button class="d" onclick="delT('${t.id}')">✕</button></div></div>`}
 const mini=t=>`<div class="mc" style="border-left-color:${stOf(t.stage)[2]}" onclick="tOpen='${t.id}';R()"><div class="sp"><b>${esc(t.trader)}</b>${ds(t)==null?'':`<span class="pill ${ds(t)>=14?'er':ds(t)>=7?'wn':''}">${ds(t)}d</span>`}</div>
  <div style="margin:6px 0">${pill(t.place||'No place',plS(t.place||''))} <span class="mu">${dt(t.date+'T00:00:00')}</span></div>
- <div class="mu">📥 ${nIt(t.want)} want · 📤 ${nIt(t.offer)} give${t.files.length?` · 📁 ${t.files.length}`:''} ${stars(t.rating)}</div></div>`;
-function tform(e,r){return `<div class="row"><input id="td" type="date" value="${e.date}"><input id="tt" placeholder="Trader" value="${esc(e.trader)}">
+ <div class="mu">📥 ${nIt(t.want)} want · 📤 ${nIt(t.offer)} give${t.files.length?` · 📁 ${t.files.length}`:''} ${stars(t.rating)}</div>${t.notes?`<div class="mu" style="margin-top:6px;color:var(--wn)">📝 ${esc(t.notes.split('\n')[0].slice(0,60))}</div>`:''}</div>`;
+function tform(e,r){return `<div class="sheet"><b>Date</b><b>Trader</b><b>Stage</b><b>Who initiated</b><b>Place</b><b>Rating</b>
+ <input id="td" type="date" value="${e.date}"><input id="tt" placeholder="Trader" value="${esc(e.trader)}">
  <select id="ts">${ST.map(s=>`<option value="${s[0]}"${e.stage===s[0]?' selected':''}>${s[0]} - ${s[1]}</option>`).join('')}</select>
  <select id="ti">${['Me','Them'].map(x=>`<option${e.init===x?' selected':''}>${x}</option>`).join('')}</select>
- <input id="tp" list="pl" placeholder="Place (type a new one to add it)" value="${esc(e.place)}">
- <select id="tr"><option value="">Rating</option>${[1,2,3,4,5,...(e.rating>5?[+e.rating]:[])].map(n=>`<option${+e.rating===n?' selected':''}>${n}</option>`).join('')}</select></div>
- <div class="row"><textarea id="tw" rows="${r}" placeholder="I want (one item per line, paste Encora links)">${esc(e.want)}</textarea><textarea id="to" rows="${r}" placeholder="Trader wants (one item per line)">${esc(e.offer)}</textarea><textarea id="tn" rows="${r}" placeholder="Notes">${esc(e.notes)}</textarea></div>
- <div class="row"><input id="tl" placeholder="Trader's list (link or text)" value="${esc(e.list)}"><input id="tg" placeholder="Gmail link" value="${esc(e.gmail)}"><button onclick="saveT()">${e.id?'Save':'Add trade'}</button>${e.id?'<button class="g" onclick="tid=null;R()">Cancel</button>':''}</div>`}
+ <input id="tp" list="pl" placeholder="Place (type to add)" value="${esc(e.place)}">
+ <select id="tr"><option value="">—</option>${[1,2,3,4,5,...(e.rating>5?[+e.rating]:[])].map(n=>`<option${+e.rating===n?' selected':''}>${n}</option>`).join('')}</select>
+ <b class="s2">I want (one item per line)</b><b class="s2">Trader wants</b><b class="s2">Notes</b>
+ <textarea class="s2" id="tw" rows="${r}" placeholder="Paste Encora links here">${esc(e.want)}</textarea><textarea class="s2" id="to" rows="${r}">${esc(e.offer)}</textarea><textarea class="s2" id="tn" rows="${r}">${esc(e.notes)}</textarea>
+ <b class="s3">Trader's list</b><b class="s3">Gmail link</b><input class="s3" id="tl" placeholder="https://…" value="${esc(e.list)}"><input class="s3" id="tg" placeholder="https://mail.google.com/…" value="${esc(e.gmail)}"></div>
+ <div class="row" style="margin-top:12px"><button onclick="saveT()">${e.id?'Save':'Add trade'}</button>${tid?'<button class="g" onclick="tid=null;R()">Cancel</button>':''}</div>`}
 function trd(){const cnt=k=>S.trades.filter(t=>t.stage===k).length,act=cnt('A')+cnt('B')+cnt('C');
- return `<details class="card"><summary><b>＋ New trade</b></summary>${tid?'':tform({date:today(),stage:'A',init:'Me',rating:''},3)}</details>
+ return `<div class="sp"><button onclick="newT()">＋ New trade</button><span class="mu">${S.trades.length} trades</span></div>
  <details class="card" style="margin-top:12px"><summary>Paste from my old spreadsheet</summary><p class="mu">Copy the rows in Sheets (same 12 columns, same order) and paste. Dates are read as DD/MM/YYYY.</p><textarea id="imp" rows="4" style="width:100%"></textarea><div class="row"><button onclick="impT()">Import rows</button><span id="im" class="mu"></span></div></details>
  <div class="row" style="margin:14px 0 0;align-items:center">${[['','All',S.trades.length],['ACTIVE','Active (A–C)',act],...ST.map(s=>[s[0],s[0]+' - '+s[1],cnt(s[0])])].map(([k,l,c])=>`<button class="g${tF===k?' on':''}" style="flex:0 0 auto" onclick="tF='${k}';R()">${esc(l)} (${c})</button>`).join('')}
  <span style="flex:1 1 20px"></span><button class="g${tV==='board'?' on':''}" style="flex:0 0 auto" onclick="tV='board';R()">▦ Board</button><button class="g${tV==='cards'?' on':''}" style="flex:0 0 auto" onclick="tV='cards';R()">☰ Cards</button></div>
@@ -187,8 +203,19 @@ function tlist(){const q=tq.toLowerCase(),L=S.trades.filter(t=>(!tF||(tF==='ACTI
  if(!L.length)return '<p class="mu">No trades here yet.</p>';
  if((!tF||tF==='ACTIVE')&&tV==='board'){const cols=tF==='ACTIVE'?ST.slice(0,3):ST;return `<div class="board">${cols.map(s=>{const c=L.filter(t=>t.stage===s[0]);return `<div class="col"><div class="sp"><span class="pill" style="${stS(s[0])}">${s[0]} - ${s[1]}</span><span class="mu">${c.length}</span></div>${c.map(t=>{try{return mini(t)}catch(e){return `<div class="mc">${esc(t.trader)}: ${esc(e.message)}</div>`}}).join('')||'<p class="mu" style="margin:10px 0 0">—</p>'}</div>`}).join('')}</div>`}
  return `<div class="grid g1">${L.map(t=>{try{return tcard(t,false)}catch(e){return `<div class="card">Could not display trade "${esc(t.trader)}": ${esc(e.message)} <button class="d" onclick="delT('${t.id}')">Delete trade</button></div>`}}).join('')}</div>`}
-async function saveT(){const o={date:$('#td').value||today(),trader:$('#tt').value.trim(),stage:$('#ts').value,init:$('#ti').value,place:$('#tp').value.trim(),rating:+$('#tr').value||'',want:$('#tw').value,offer:$('#to').value,notes:$('#tn').value,list:$('#tl').value.trim(),gmail:$('#tg').value.trim()};if(!o.trader)return;addOpt('places',o.place);if(tid)Object.assign(tradeOf(tid),o);else S.trades.push({id:uid(),files:[],...o});tid=null;await save();R()}
-async function setT(id,k,v){tradeOf(id)[k]=v;await save();R()}
+async function saveT(){const o={date:$('#td').value||today(),trader:$('#tt').value.trim(),stage:$('#ts').value,init:$('#ti').value,place:$('#tp').value.trim(),rating:+$('#tr').value||'',want:$('#tw').value,offer:$('#to').value,notes:$('#tn').value,list:$('#tl').value.trim(),gmail:$('#tg').value.trim()};if(!o.trader)return;addOpt('places',o.place);let nd=null;
+ if(tid&&tid!=='new'){const t=tradeOf(tid);if(o.stage==='D'&&t.stage!=='D')nd=tid;Object.assign(t,o)}else S.trades.push({id:uid(),files:[],...o});
+ tid=null;if(nd){tdone=nd;rr=+tradeOf(nd).rating||0}await save();R()}
+async function setT(id,k,v){const t=tradeOf(id),was=t.stage;t[k]=v;await save();if(k==='stage'&&v==='D'&&was!=='D'){tdone=id;rr=+t.rating||0}R()}
+const newT=()=>{tid='new';R()};
+const doneBox=t=>`<div class="mbox card" style="max-width:520px"><h3>Trade completed 🎉</h3><p class="mu">How was the trade with <b>${esc(t.trader)}</b>?</p><div id="stars" style="font-size:36px;cursor:pointer;user-select:none">${[1,2,3,4,5].map(n=>`<span class="st${n<=rr?' on':''}" onclick="pickR(${n})">★</span>`).join('')}</div><div class="sh">Notes</div><textarea id="dn" rows="5" style="width:100%">${esc(t.notes)}</textarea><div class="row"><button onclick="finT()">Save</button><button class="g" onclick="tdone=null;R()">Skip</button></div></div>`;
+function pickR(n){rr=n;document.querySelectorAll('#stars .st').forEach((s,i)=>s.classList.toggle('on',i<n))}
+async function finT(){const t=tradeOf(tdone);t.rating=rr||t.rating||'';t.notes=$('#dn').value;tdone=null;await save();R()}
+async function cp(b,txt){try{await navigator.clipboard.writeText(txt)}catch{const x=document.createElement('textarea');x.value=txt;document.body.append(x);x.select();document.execCommand('copy');x.remove()}const o=b.textContent;b.textContent='✓ Copied';setTimeout(()=>b.textContent=o,1300)}
+const cpF=(b,id)=>cp(b,fileOf(id).url),cpT=(b,id)=>cp(b,copyText(tradeOf(id)));
+function copyText(t){return t.files.map(fileOf).filter(Boolean).map(f=>{const n=[...new Set(recsOf(f).map(r=>parse(r.name).show).filter(Boolean))];return (n.length?n.join(', '):f.name)+':\n'+f.url.replace(/^https?:\/\//,'')}).join('\n\n')}
+function chkOver(){let c=0;S.accounts.forEach(a=>{const o=used(a.id)>a.total*GB;if(o&&!a.over){a.over=Date.now();c=1}else if(!o&&a.over){delete a.over;c=1}});if(c)save()}
+const ovr=(a,em)=>{if(!a.over)return '';const d=30-Math.floor((Date.now()-a.over)/864e5);return `<div class="warn${d<=7?' er':''}">⚠️ ${em?`<b>${esc(a.email)}</b> is `:''}<b>over its storage limit by ${fb(used(a.id)-a.total*GB)}.</b> Free up space: MEGA can delete files after 30 days over the limit. ${d>0?`<b>${d} day${d==1?'':'s'} left</b> (over since ${dt(a.over)})`:'<b>The 30 days have passed. Act now!</b>'}</div>`};
 async function delT(id){if(!confirm('Delete this trade? (Links stay in your library.)'))return;tOpen=null;S.trades=S.trades.filter(t=>t.id!==id);await save();R()}
 async function attach(id){const v=$('#at_'+id).value;if(!v)return;tradeOf(id).files.push(v);await save();R()}
 async function detach(id,f){const t=tradeOf(id);t.files=t.files.filter(x=>x!==f);await save();R()}
