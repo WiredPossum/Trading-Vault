@@ -39,13 +39,13 @@ main{flex:1;min-width:0;padding:28px 36px}.page{max-width:1700px;margin:0 auto}@
 .rt th{font-size:11px;letter-spacing:1px}.rt tr[onclick]{cursor:pointer}.rt tr[onclick]:hover td{background:var(--c2)}.who{display:flex;gap:12px;align-items:center}.avt{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#2a5a40;flex:none}
 .bl{margin-top:12px}.tip{display:flex;gap:14px;align-items:center;margin-top:14px;background:color-mix(in srgb,var(--wn) 12%,var(--card));border:1px solid color-mix(in srgb,var(--wn) 35%,var(--line));border-radius:18px;padding:14px 18px}.tip>div{flex:1}
 .bar{height:10px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;border-radius:8px;background:var(--ac)}
-.ok{background:var(--ok)!important}.wn{background:var(--wn)!important}.er{background:var(--er)!important}
+.bar i.ok{background:var(--ok)}.bar i.wn{background:var(--wn)}.bar i.er{background:var(--er)}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row>*{flex:1 1 150px}
 .pill{display:inline-block;border-radius:20px;padding:1px 10px;font-size:12px;font-weight:700;background:var(--line);white-space:nowrap}.pill.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}.pill.wn{background:color-mix(in srgb,var(--wn) 20%,transparent);color:var(--wn)}.pill.er{background:color-mix(in srgb,var(--er) 18%,transparent);color:var(--er)}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}th{color:var(--mu);font-size:12px;font-weight:700}.sc{overflow-x:auto}
 a{color:var(--ac);text-decoration:none;font-weight:600}a:hover{text-decoration:underline}#lock{max-width:380px;margin:12vh auto;padding:16px}#lock input{width:100%;margin:6px 0}[hidden]{display:none!important}
 textarea{resize:vertical}details summary{cursor:pointer;user-select:none}.pw{font-family:monospace}
-.sh{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--tx);font-weight:800;margin:14px 0 4px}
+.sh{font-size:14px;color:var(--tx);font-weight:800;margin:14px 0 8px}.sh .pill{margin-left:6px}.cl>.sh:first-child{margin-top:0}
 .it{padding:7px 10px;margin:4px 0;border-left:3px solid var(--line);background:color-mix(in srgb,var(--ac) 5%,transparent);border-radius:0 10px 10px 0}.it.video{border-left-color:var(--vid)}.it.audio{border-left-color:var(--aud)}.it .m{color:var(--mu);font-size:12.5px}.it a.t{color:var(--tx);font-weight:700}.it a.t:hover{color:var(--ac)}
 .vk{font-size:11px;padding:1px 8px;border-radius:8px;font-weight:800;margin-left:8px;white-space:nowrap}.vk.video{background:color-mix(in srgb,var(--vid) 16%,transparent);color:var(--vid)}.vk.audio{background:color-mix(in srgb,var(--aud) 16%,transparent);color:var(--aud)}.kv{color:var(--vid);font-weight:800}.ka{color:var(--aud);font-weight:800}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:28px}@media(max-width:760px){.two{grid-template-columns:1fr}}
@@ -65,10 +65,10 @@ textarea{resize:vertical}details summary{cursor:pointer;user-select:none}.pw{fon
 .ac{display:flex;flex-direction:column;overflow-wrap:anywhere}.ac .row{margin-top:auto;padding-top:12px}.ac .row>*{flex:1 1 auto;padding:7px 8px;font-size:13px}
 @media(max-width:1100px){.hgrid{grid-template-columns:1fr}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){#app{flex-direction:column}#side{width:auto;height:auto;position:static;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px}#nav{flex-direction:row;flex-wrap:wrap;margin:0}.cap,.brand small,.health,.set{display:none}.brand{margin:0 8px 0 0}.side-b{margin:0 0 0 auto;padding:0}.foot{border:0;padding:0}.foot div{display:none}main{padding:16px}}
-.tr2{padding:0;overflow:hidden;border-left:6px solid}.th{display:grid;grid-template-columns:minmax(190px,1.5fr) minmax(120px,1fr) minmax(120px,1fr) minmax(90px,.8fr) minmax(130px,1.1fr) minmax(100px,.9fr) 30px;gap:16px;align-items:center;padding:16px 20px;cursor:pointer}.th:hover{background:var(--c2)}
-.lbl{font-size:10.5px;letter-spacing:1px;font-weight:800;color:var(--mu);text-transform:uppercase;margin-bottom:3px}.chv{color:var(--mu);transition:.2s;display:grid;place-items:center}.open .chv{transform:rotate(90deg)}
+.tr2{padding:0;border-left:6px solid}.th{display:grid;grid-template-columns:minmax(200px,1.6fr) minmax(150px,1.2fr) minmax(110px,.9fr) minmax(90px,.7fr) minmax(90px,.7fr) minmax(90px,.8fr) minmax(100px,.8fr) 36px;gap:16px;align-items:center;padding:18px 20px;cursor:pointer;border-radius:14px}.th:hover{background:var(--c2)}
+.lbl{font-size:10.5px;letter-spacing:1px;font-weight:800;color:var(--mu);text-transform:uppercase;margin-bottom:4px}.val{font-weight:700;font-size:13.5px}.chv{width:34px;height:34px;border-radius:10px;background:var(--c2);border:1px solid var(--line);color:var(--mu);display:grid;place-items:center;transition:.2s;transform:rotate(90deg)}.open .chv{transform:rotate(-90deg)}
 .tb{border-top:1px solid var(--line);padding:18px 20px 20px;background:color-mix(in srgb,var(--ac) 3%,var(--card))}
-.swap{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:14px;align-items:start}.sw{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--ac);margin-top:56px}
+.swap{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:14px;align-items:start}.sw{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--ac);margin-top:40px}
 .cl .it{position:relative;padding-left:48px;counter-increment:n}.cl{counter-reset:n}.cl .it::before{content:counter(n);position:absolute;left:10px;top:9px;width:24px;height:24px;border-radius:8px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--mu)}
 .lk{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px;background:var(--card)}.lh{display:grid;grid-template-columns:auto minmax(170px,1.3fr) minmax(0,2.4fr) auto;gap:14px;align-items:center}.lt{width:42px;height:42px;border-radius:12px}
 .lf{display:flex;gap:18px;flex-wrap:wrap;color:var(--mu);font-size:13px;align-items:center}.lf span{display:inline-flex;gap:5px;align-items:center}.la{display:flex;gap:8px}
@@ -76,7 +76,14 @@ textarea{resize:vertical}details summary{cursor:pointer;user-select:none}.pw{fon
 .toolbar{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 16px}.tabs{display:flex;gap:4px;flex-wrap:wrap}.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.seg{display:flex;gap:6px}
 button.tab{background:transparent;box-shadow:none;color:var(--mu);font-weight:700;border-radius:12px;padding:8px 12px;border:0}button.tab.on{background:var(--acs);color:var(--ac)}.tc2{background:var(--card);border-radius:10px;padding:0 7px;font-size:12px;margin-left:4px;color:var(--tx)}
 .tlist{display:flex;flex-direction:column;gap:12px}
-@media(max-width:1200px){.th{grid-template-columns:1fr 1fr 30px}.lh{grid-template-columns:auto 1fr}.lf,.la{grid-column:1/-1}}@media(max-width:900px){.swap{grid-template-columns:1fr}.sw{display:none}}
+@media(max-width:1200px){.th{grid-template-columns:repeat(3,minmax(0,1fr)) 36px}.lh{grid-template-columns:auto 1fr}.lf,.la{grid-column:1/-1}}@media(max-width:900px){.swap{grid-template-columns:1fr}.sw{display:none}}
+
+.stp{display:inline-flex;gap:8px;align-items:center;border-radius:20px;padding:4px 12px;font-size:12.5px;font-weight:800;background:color-mix(in srgb,var(--sc) 24%,var(--card));color:var(--tx);white-space:nowrap}
+.stp i{width:8px;height:8px;border-radius:50%;background:var(--sc);box-shadow:0 0 0 1px color-mix(in srgb,var(--tx) 25%,transparent)}
+.stl{display:flex;gap:8px;align-items:center}.dd{position:relative;display:inline-block}
+.ddb{padding:5px 10px;display:inline-flex;align-items:center;gap:4px}.ddb .i{transform:rotate(90deg);color:var(--mu)}
+.ddm{position:absolute;bottom:calc(100% + 8px);left:0;min-width:240px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh),0 12px 32px #0003;padding:6px;z-index:30;display:flex;flex-direction:column;gap:2px}
+.ddi{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;background:transparent;box-shadow:none;color:var(--ac);border-radius:10px;padding:6px 8px;font-weight:700}.ddi:hover{background:var(--c2);filter:none}.ddi.on{background:var(--acs)}
 </style></head><body>
 <div id="lock"><div class="card"><h2>Trading Vault</h2><p class="mu" id="lt">Enter your passphrase to decrypt your data.</p>
 <input id="pw" type="password" placeholder="Passphrase" autocomplete="off"><input id="pw2" type="password" placeholder="Repeat passphrase" hidden autocomplete="off">
@@ -204,18 +211,28 @@ function togT(id){tExp.has(id)?tExp.delete(id):tExp.add(id);$('#tl2').innerHTML=
 function lcard(f,t){const q=parse(f.name),rc=f.recs&&f.recs.length;return `<div class="lk"><div class="lh"><span class="tl lt">${ic('folder')}</span><div class="lm"><div class="mu cap">${rc?'ATTACHED MEGA FOLDER':q.eid?'ATTACHED RECORDING':'ATTACHED MEGA LINK'}</div><a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(q.eid?q.show:f.name)}</b></a>${kk(q)}</div>
  <div class="lf"><span>${fb(f.size)}</span><span>${ic('pin')} ${esc(accOf(f.acc)?.browser||'?')}</span><span>${ic('clock')} Expires ${dt(exd(f))} ${badge(f)}</span></div>
  <div class="la"><button class="g" onclick="cpF(this,'${f.id}')">${ic('copy')} Copy link</button><button class="g ib" title="Detach from this trade" onclick="detach('${t.id}','${f.id}')">✕</button></div></div>${rc?`<div class="cl">${recBox(f)}</div>`:q.eid?`<div class="cl">${recRow(f)}</div>`:''}</div>`}
+const fd=s=>new Date(s+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),
+ upd=t=>t.upd||new Date(t.date+'T00:00:00').getTime(),
+ ago=ts=>{const m=Math.floor((Date.now()-ts)/6e4);if(m<1)return'Just now';if(m<60)return m+' min ago';const h=Math.floor(m/60);if(h<24)return h+' hr ago';const d=Math.floor(h/24);return d===1?'Yesterday':d+' days ago'},
+ stp=k=>`<span class="stp" style="--sc:${stOf(k)[2]}"><i></i>${esc(stOf(k)[1])}</span>`,
+ ddown=t=>`<div class="dd"><button class="g ddb" onclick="ddt(event,'${t.id}')">${stp(t.stage)}${ic('chev')}</button><div class="ddm" id="dd_${t.id}" hidden>${ST.map(s=>`<button class="ddi${s[0]===t.stage?' on':''}" onclick="setT('${t.id}','stage','${s[0]}')">${stp(s[0])}${s[0]===t.stage?ic('check'):''}</button>`).join('')}</div></div>`;
+function ddt(e,id){e.stopPropagation();const m=document.getElementById('dd_'+id),o=!m.hidden;closeDd();m.hidden=o}
+function closeDd(){document.querySelectorAll('.ddm').forEach(m=>m.hidden=true)}
+addEventListener('click',closeDd);
 function tcard(t,all){const fl=t.files.map(fileOf).filter(Boolean),av2=S.files.filter(f=>!t.files.includes(f.id)),have={ids:new Set(fl.flatMap(f=>recsOf(f).map(r=>parse(r.name).eid))),recs:fl.flatMap(recsOf)},open=all||(tExpAll?!tExp.has(t.id):tExp.has(t.id)),d=ds(t);
- const head=`<div class="th"${all?'':` onclick="togT('${t.id}')"`}><div class="who">${av(t.trader)}<div><b style="font-size:16px">${esc(t.trader)}</b> ${stars(t.rating)}<div>${t.place?pill(t.place,plS(t.place)):'<span class="mu">No place</span>'}</div></div></div>
- <div><div class="lbl">Stage</div><span class="pill" style="${stS(t.stage)}">${esc(stOf(t.stage)[1])}</span></div>
- <div><div class="lbl">Requested</div>${dt(t.date+'T00:00:00')}${d==null?'':` <span class="pill ${d>=14?'er':d>=7?'wn':''}">${d}d</span>`}</div>
- <div><div class="lbl">Initiated by</div>${esc(t.init)}</div>
- <div><div class="lbl">Items</div>${nIt(t.want)} I want · ${nIt(t.offer)} they want</div>
- <div><div class="lbl">MEGA links</div>${fl.length?fl.length+' attached':'<span class="mu">None yet</span>'}</div>${all?'<span></span>':`<span class="chv">${ic('chev')}</span>`}</div>`;
+ const head=`<div class="th"${all?'':` onclick="togT('${t.id}')"`}><div class="who">${av(t.trader)}<div><b style="font-size:16px">${esc(t.trader)}</b> ${stars(t.rating)}<div class="mu" style="color:var(--aud);font-size:12.5px">${esc(t.place||'No place')}</div></div></div>
+ <div><div class="lbl">Stage</div>${stp(t.stage)}</div>
+ <div><div class="lbl">Created</div><div class="val">${fd(t.date)}</div>${d==null?'':`<span class="pill ${d>=14?'er':d>=7?'wn':''}">${d}d waiting</span>`}</div>
+ <div><div class="lbl">Initiated by</div><div class="val">${esc(t.init)}</div></div>
+ <div><div class="lbl">Items</div><div class="val">${nIt(t.want)+nIt(t.offer)} total</div><div class="mu">${nIt(t.want)} want · ${nIt(t.offer)} give</div></div>
+ <div><div class="lbl">Links</div><div class="val">${fl.length?fl.length+' attached':'None yet'}</div></div>
+ <div><div class="lbl">Updated</div><div class="val">${ago(upd(t))}</div></div>
+ ${all?'<span></span>':`<span class="chv">${ic('chev')}</span>`}</div>`;
  const body=`<div class="tb">${t.notes?`<div class="note" style="margin-top:0"><b>${ic('note')} Notes</b><br>${lk(t.notes)}</div>`:''}
  ${t.want||t.offer?`<div class="swap"><div class="cl">${sec('I Want',t.want)}</div><div class="sw">${ic('swap')}</div><div class="cl">${sec('Trader Wants',t.offer,have)}</div></div>`:''}
  ${t.list||t.gmail?`<div class="sh">Links</div><div>${t.list?`Their list: ${link(t.list)} &nbsp;`:''}${t.gmail?`Gmail: ${link(t.gmail)}`:''}</div>`:''}
  ${fl.length?`<div class="sh">My MEGA links <span class="pill">${fl.length}</span></div>${fl.map(f=>lcard(f,t)).join('')}`:''}
- <div class="tf"><label class="mu">Status <select style="${stS(t.stage)}" onchange="setT('${t.id}','stage',this.value)">${ST.map(s=>`<option value="${s[0]}"${t.stage===s[0]?' selected':''}>${s[1]}</option>`).join('')}</select></label>
+ <div class="tf"><div class="mu stl">Status ${ddown(t)}</div>
  <label class="mu">Rating <select onchange="setT('${t.id}','rating',+this.value||'')"><option value="">Unrated</option>${[1,2,3,4,5,...(t.rating>5?[+t.rating]:[])].map(n=>`<option${+t.rating===n?' selected':''}>${n}</option>`).join('')}</select></label><span class="grow"></span>
  <select id="at_${t.id}"><option value="">Attach existing MEGA link…</option>${av2.map(f=>`<option value="${f.id}">${esc((parse(f.name).show||f.name).slice(0,50))}</option>`).join('')}</select><button class="g" onclick="attach('${t.id}')">${ic('link')} Attach link</button>${fl.length?`<button class="g" onclick="cpT(this,'${t.id}')">${ic('copy')} Copy all links</button>`:''}<button class="g" onclick="tid='${t.id}';tOpen=null;R()">Edit details</button><button class="d" onclick="delT('${t.id}')">Delete</button></div></div>`;
  return `<div class="card tc tr2${open?' open':''}" style="border-left-color:${stOf(t.stage)[2]}">${head}${open?body:''}</div>`}
@@ -243,21 +260,21 @@ function tlist(){const q=tq.toLowerCase(),L=S.trades.filter(t=>(!tF||(tF==='ACTI
  if((!tF||tF==='ACTIVE')&&tV==='board'){const cols=tF==='ACTIVE'?ST.slice(0,3):ST;return `<div class="board">${cols.map(s=>{const c=L.filter(t=>t.stage===s[0]);return `<div class="col"><div class="sp"><span class="pill" style="${stS(s[0])}">${s[1]}</span><span class="mu">${c.length}</span></div>${c.map(t=>{try{return mini(t)}catch(e){return `<div class="mc">${esc(t.trader)}: ${esc(e.message)}</div>`}}).join('')||'<p class="mu" style="margin:10px 0 0">—</p>'}</div>`}).join('')}</div>`}
  return `<div class="sp mu" style="margin:0 2px 10px"><span><b>${L.length}</b> trade${L.length==1?'':'s'} · click a row to ${tExpAll?'collapse':'expand'} it</span><a href="#" onclick="tExpAll=!tExpAll;tExp.clear();$('#tl2').innerHTML=tlist();return false">${tExpAll?'Collapse all':'Expand all'}</a></div><div class="tlist">${L.map(t=>{try{return tcard(t,false)}catch(e){return `<div class="card">Could not display trade "${esc(t.trader)}": ${esc(e.message)} <button class="d" onclick="delT('${t.id}')">Delete trade</button></div>`}}).join('')}</div>`}
 async function saveT(){const o={date:$('#td').value||today(),trader:$('#tt').value.trim(),stage:$('#ts').value,init:$('#ti').value,place:$('#tp').value.trim(),rating:+$('#tr').value||'',want:$('#tw').value,offer:$('#to').value,notes:$('#tn').value,list:$('#tl').value.trim(),gmail:$('#tg').value.trim()};if(!o.trader)return;addOpt('places',o.place);let nd=null;
- if(tid&&tid!=='new'){const t=tradeOf(tid);if(o.stage==='D'&&t.stage!=='D')nd=tid;Object.assign(t,o)}else S.trades.push({id:uid(),files:[],...o});
+ if(tid&&tid!=='new'){const t=tradeOf(tid);if(o.stage==='D'&&t.stage!=='D')nd=tid;Object.assign(t,o,{upd:Date.now()})}else S.trades.push({id:uid(),files:[],upd:Date.now(),...o});
  tid=null;if(nd){tdone=nd;rr=+tradeOf(nd).rating||0}await save();R()}
-async function setT(id,k,v){const t=tradeOf(id),was=t.stage;t[k]=v;await save();if(k==='stage'&&v==='D'&&was!=='D'){tdone=id;rr=+t.rating||0}R()}
+async function setT(id,k,v){const t=tradeOf(id),was=t.stage;t[k]=v;t.upd=Date.now();await save();if(k==='stage'&&v==='D'&&was!=='D'){tdone=id;rr=+t.rating||0}R()}
 const newT=()=>{tid='new';R()};
 const doneBox=t=>`<div class="mbox card" style="max-width:520px"><h3>Trade completed</h3><p class="mu">How was the trade with <b>${esc(t.trader)}</b>?</p><div id="stars" style="font-size:36px;cursor:pointer;user-select:none">${[1,2,3,4,5].map(n=>`<span class="st${n<=rr?' on':''}" onclick="pickR(${n})">★</span>`).join('')}</div><div class="sh">Notes</div><textarea id="dn" rows="5" style="width:100%">${esc(t.notes)}</textarea><div class="row"><button onclick="finT()">Save</button><button class="g" onclick="tdone=null;R()">Skip</button></div></div>`;
 function pickR(n){rr=n;document.querySelectorAll('#stars .st').forEach((s,i)=>s.classList.toggle('on',i<n))}
-async function finT(){const t=tradeOf(tdone);t.rating=rr||t.rating||'';t.notes=$('#dn').value;tdone=null;await save();R()}
+async function finT(){const t=tradeOf(tdone);t.rating=rr||t.rating||'';t.notes=$('#dn').value;t.upd=Date.now();tdone=null;await save();R()}
 async function cp(b,txt){try{await navigator.clipboard.writeText(txt)}catch{const x=document.createElement('textarea');x.value=txt;document.body.append(x);x.select();document.execCommand('copy');x.remove()}const o=b.innerHTML;b.innerHTML=ic('check')+' Copied';setTimeout(()=>b.innerHTML=o,1300)}
 const cpF=(b,id)=>cp(b,fileOf(id).url),cpT=(b,id)=>cp(b,copyText(tradeOf(id)));
 function copyText(t){return t.files.map(fileOf).filter(Boolean).map(f=>{const n=[...new Set(recsOf(f).map(r=>parse(r.name).show).filter(Boolean))];return (n.length?n.join(', '):f.name)+':\n'+f.url}).join('\n\n')}
 function chkOver(){let c=0;S.accounts.forEach(a=>{const o=used(a.id)>a.total*GB;if(o&&!a.over){a.over=Date.now();c=1}else if(!o&&a.over){delete a.over;c=1}});if(c)save()}
 const ovr=(a,em)=>{if(!a.over)return '';const d=30-Math.floor((Date.now()-a.over)/864e5);return `<div class="warn${d<=7?' er':''}">${ic('warn')} ${em?`<b>${esc(a.email)}</b> is `:''}<b>over its storage limit by ${fb(used(a.id)-a.total*GB)}.</b> Free up space: MEGA can delete files after 30 days over the limit. ${d>0?`<b>${d} day${d==1?'':'s'} left</b> (over since ${dt(a.over)})`:'<b>The 30 days have passed. Act now!</b>'}</div>`};
 async function delT(id){if(!confirm('Delete this trade? (Links stay in your library.)'))return;tOpen=null;S.trades=S.trades.filter(t=>t.id!==id);await save();R()}
-async function attach(id){const v=$('#at_'+id).value;if(!v)return;tradeOf(id).files.push(v);await save();R()}
-async function detach(id,f){const t=tradeOf(id);t.files=t.files.filter(x=>x!==f);await save();R()}
+async function attach(id){const v=$('#at_'+id).value;if(!v)return;const t=tradeOf(id);t.files.push(v);t.upd=Date.now();await save();R()}
+async function detach(id,f){const t=tradeOf(id);t.upd=Date.now();t.files=t.files.filter(x=>x!==f);await save();R()}
 function pd(s){s=(s||'').trim();const m=s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})$/);if(m)return `${m[3].length==2?'20'+m[3]:m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;const d=new Date(s);return isNaN(d)?today():ymd(d)}
 function tsv(t){const r=[];let row=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"'&&!c)q=true;else if(ch==='\t'){row.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;row.push(c);r.push(row);row=[];c=''}else c+=ch}if(c||row.length){row.push(c);r.push(row)}return r}
 async function impT(){let n=0;for(const r of tsv($('#imp').value)){if(!(r[1]||'').trim()||/^date$/i.test((r[0]||'').trim()))continue;const sm=/^\s*([A-F])\b/i.exec(r[2]||''),st=sm?sm[1].toUpperCase():(ST.find(s=>(r[2]||'').toLowerCase().includes(s[1].toLowerCase()))||ST[0])[0],i=(r[3]||'').trim();addOpt('places',r[4]);
