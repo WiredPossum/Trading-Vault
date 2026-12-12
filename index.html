@@ -102,6 +102,8 @@ button.tab{background:transparent;box-shadow:none;color:var(--mu);font-weight:70
 .cdb{min-height:92px;border:1px solid var(--line);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:3px;cursor:pointer;background:var(--c2);text-align:left;min-width:0}.cdb:hover{border-color:var(--ac)}.cdb.emp{border:0;background:none;cursor:default}.cdb.today{border-color:var(--ac)}.cdb.sel{background:var(--acs);border-color:var(--ac)}
 .cc{display:block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cc.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}.cc.wn{background:color-mix(in srgb,var(--wn) 22%,transparent);color:var(--wn)}.cc.er{background:color-mix(in srgb,var(--er) 18%,transparent);color:var(--er)}
 @media(max-width:700px){.cdb{min-height:56px}.cc{font-size:9px}}
+.cb{display:block;min-width:0}.cb input{width:100%;padding-right:38px}.cbb{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:transparent;box-shadow:none;color:var(--ac);padding:6px;border-radius:8px;display:grid;place-items:center}.cbb .i{transform:rotate(90deg);margin:0}.cbb:hover{filter:none;background:var(--acs)}
+.sheet .cb input{background:var(--card);padding:9px 38px 9px 10px;border:0!important;border-radius:0;height:100%}.sheet .cb input:focus{outline:2px solid var(--ac);outline-offset:-2px;box-shadow:none}
 </style></head><body>
 <div id="lock"><div class="card"><h2>Trading Vault</h2><p class="mu" id="lt">Enter your passphrase to decrypt your data.</p>
 <input id="pw" type="password" placeholder="Passphrase" autocomplete="off"><input id="pw2" type="password" placeholder="Repeat passphrase" hidden autocomplete="off">
@@ -163,7 +165,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&(tOpen||tid||tdone||impOpen|
 function accs(){const e=S.accounts.find(a=>a.id===editId)||{},A=S.accounts;
  return `<div class="card"><h3>${e.id?'Edit account':'Add account'}</h3><div class="row">
  <input id="ae" placeholder="Email" value="${esc(e.email)}"><input id="ap" placeholder="Password" value="${esc(e.pw)}">
- <input id="ab" list="br" placeholder="Browser / profile (type to add)" value="${esc(e.browser)}">
+ ${dcombo('ab',e.browser||'',S.browsers,'Browser / profile (type to add)')}
  ${dsel('apl',e.plan||'Free',['Free','Pro Lite','Pro I','Pro II','Pro III','Other'].map(x=>[x,x]))}
  <input id="at" type="number" placeholder="Total GB" value="${e.total??20}"><input id="ad" type="date" value="${e.created||''}" title="Date created">
  ${e.over?`<label class="mu">Over limit since<input id="ao" type="date" value="${ymd(new Date(e.over))}"></label>`:''}
@@ -182,7 +184,7 @@ function files(){const opts=S.accounts.map(a=>`<option value="${a.id}">${esc(a.e
  return `<div class="card"><h3>Add MEGA link</h3><div class="row"><input id="fu" placeholder="Paste MEGA file or folder link" style="flex:3 1 300px">${dsel('fa',S.accounts[0]?.id||'',S.accounts.map(a=>[a.id,a.email+' · '+a.browser]))}${dsel('ft','',[['','No trade'],...S.trades.map(t=>[t.id,t.trader+' · '+dt(t.date+'T00:00:00')])])}<input id="fc" type="date" title="Custom expiry (optional)"><button onclick="addFile()">Fetch &amp; add</button></div><p id="fm" class="mu"></p></div>
  <div class="card" style="margin-top:12px"><div class="sp"><h3>Links (${L.length})</h3>${dsel('f_ac',filt,[['','All accounts'],...S.accounts.map(a=>[a.id,a.email])],v=>{filt=v;R()})}</div>
  <div class="sc"><table><tr><th>Name</th><th>Account</th><th>Size</th><th>Created on MEGA</th><th>Expires</th><th>Custom expiry</th><th></th></tr>
- ${L.map(f=>`<tr><td><a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(parse(f.name).show||f.name)}</a> <a href="#" title="Copy MEGA link" onclick="cpF(this,'${f.id}');return false">${ic('copy')}</a>${chips(f)}</td>
+ ${L.map(f=>`<tr><td><a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(parse(f.name).show||f.name)}</a>${chips(f)}</td>
  <td><select onchange="setF('${f.id}','acc',this.value)">${S.accounts.map(a=>`<option value="${a.id}"${a.id===f.acc?' selected':''}>${esc(a.email)}</option>`).join('')}</select><div class="mu">${esc(accOf(f.acc)?.browser||'')}</div></td>
  <td>${fb(f.size)}</td><td>${dt(f.mdate)}</td><td>${dt(exd(f))} ${badge(f)}<div class="mu">${f.custom?'custom date':'from '+(S.base!=='added'&&f.mdate?'MEGA date':'date added')}</div></td>
  <td><input type="date" value="${f.custom||''}" onchange="setF('${f.id}','custom',this.value)"></td>
@@ -234,7 +236,8 @@ function lcard(f,t){const q=parse(f.name),rc=f.recs&&f.recs.length;return `<div 
 const DS={};
 function dsel(id,val,opts,cb,cls){DS[id]={o:opts,cb};const i=Math.max(0,opts.findIndex(o=>String(o[0])===String(val??''))),sel=opts[i]||['',''],lab=o=>o[2]||esc(o[1]);
  return `<div class="dd${cls?' '+cls:''}"><input type="hidden" id="${id}" value="${esc(sel[0])}"><button type="button" class="ddb" onclick="ddt(event,'${id}')"><span class="ddl" id="dl_${id}">${lab(sel)}</span>${ic('chev')}</button><div class="ddm" id="dm_${id}" hidden>${opts.map((o,k)=>`<button type="button" class="ddi${k===i?' on':''}" onclick="dsPick('${id}',${k})">${lab(o)}</button>`).join('')}</div></div>`}
-function dsPick(id,k){const d=DS[id],o=d.o[k];$('#'+id).value=o[0];$('#dl_'+id).innerHTML=o[2]||esc(o[1]);document.querySelectorAll('#dm_'+id+' .ddi').forEach((b,j)=>b.classList.toggle('on',j===k));closeDd();if(d.cb)d.cb(o[0])}
+function dsPick(id,k){const d=DS[id],o=d.o[k];$('#'+id).value=o[0];const l=$('#dl_'+id);if(l)l.innerHTML=o[2]||esc(o[1]);document.querySelectorAll('#dm_'+id+' .ddi').forEach((b,j)=>b.classList.toggle('on',j===k));closeDd();if(d.cb)d.cb(o[0])}
+function dcombo(id,val,list,ph){DS[id]={o:list.map(x=>[x,x])};return `<div class="dd cb"><input id="${id}" placeholder="${esc(ph)}" value="${esc(val)}" autocomplete="off"><button type="button" class="cbb" tabindex="-1" title="Show list" onclick="ddt(event,'${id}')">${ic('chev')}</button><div class="ddm" id="dm_${id}" hidden>${list.map((x,k)=>`<button type="button" class="ddi" onclick="dsPick('${id}',${k})">${esc(x)}</button>`).join('')||'<span class="mu" style="padding:8px 12px">Nothing saved yet. Type to add.</span>'}</div></div>`}
 const fd=s=>new Date(s+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),
  upd=t=>t.upd||new Date(t.date+'T00:00:00').getTime(),
  ago=ts=>{const m=Math.floor((Date.now()-ts)/6e4);if(m<1)return'Just now';if(m<60)return m+' min ago';const h=Math.floor(m/60);if(h<24)return h+' hr ago';const d=Math.floor(h/24);return d===1?'Yesterday':d+' days ago'},
@@ -267,7 +270,7 @@ function tform(e,r){return `<div class="sheet"><b>Date</b><b>Trader</b><b>Stage<
  <input id="td" type="date" value="${e.date}"><input id="tt" placeholder="Trader" value="${esc(e.trader)}">
  ${dsel('ts',e.stage,ST.map(s=>[s[0],s[1],stp(s[0])]))}
  ${dsel('ti',e.init,[['Me','Me'],['Them','Them']])}
- <input id="tp" list="pl" placeholder="Place (type to add)" value="${esc(e.place)}">
+ ${dcombo('tp',e.place||'',S.places,'Place (type to add)')}
  ${dsel('tr',e.rating||'',[['','—'],...[1,2,3,4,5,...(e.rating>5?[+e.rating]:[])].map(n=>[String(n),n+' ★'])])}
  <b class="s2">I want (one item per line)</b><b class="s2">Trader wants</b><b class="s2">Notes</b>
  <textarea class="s2" id="tw" rows="${r}" placeholder="Paste Encora links here">${esc(e.want)}</textarea><textarea class="s2" id="to" rows="${r}">${esc(e.offer)}</textarea><textarea class="s2" id="tn" rows="${r}">${esc(e.notes)}</textarea>
