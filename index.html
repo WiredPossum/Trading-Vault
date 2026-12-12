@@ -1,0 +1,199 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>MEGA Vault</title>
+<style>
+:root{--vid:#8fa0ff;--aud:#ffae5c;--bg:#0b1020;--gl:#22306a66;--card:#151c33;--c2:#10162b;--line:#273050;--tx:#eef1fb;--mu:#8e99b8;--ac:#6c8cff;--ok:#3ecf9a;--wn:#f6bd4a;--er:#f2606d;--sh:0 8px 24px #0005;color-scheme:dark}
+@media(prefers-color-scheme:light){:root{--vid:#4a5ce0;--aud:#c76a00;--bg:#f3f5fb;--gl:#cdd8ff99;--card:#fff;--c2:#f1f4fb;--line:#e0e5f2;--tx:#182036;--mu:#69738f;--sh:0 6px 18px #2a3a7016;color-scheme:light}}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(900px 420px at 8% -8%,var(--gl),transparent),var(--bg);background-attachment:fixed;color:var(--tx)}
+h1{font-size:22px;letter-spacing:-.3px}h1,h2,h3{margin:0}h3{font-size:15px}.wrap{max-width:1240px;margin:0 auto;padding:18px}
+input,select,button,textarea{font:inherit;color:var(--tx);background:var(--c2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-width:0;outline:0;transition:.15s}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px #6c8cff33}
+button{cursor:pointer;background:linear-gradient(135deg,#6c8cff,#8a6cff);border:0;color:#fff;font-weight:600}button:hover{filter:brightness(1.1)}
+button.g{background:transparent;border:1px solid var(--line);color:var(--tx);font-weight:500}button.g:hover{border-color:var(--ac)}button.g.on{border-color:var(--ac);color:var(--ac);background:#6c8cff1a}button.d{background:transparent;color:var(--er);border:1px solid var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--sh)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.stat b{display:block;font-size:26px;margin-top:2px;letter-spacing:-.5px}.mu{color:var(--mu);font-size:12.5px}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;padding:10px 0;margin:6px 0 10px;flex-wrap:wrap;align-items:center;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px)}
+nav button{background:transparent;border:1px solid var(--line);color:var(--tx);font-weight:500;border-radius:20px;padding:7px 16px}nav button.on{background:linear-gradient(135deg,#6c8cff,#8a6cff);border-color:transparent;color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row>*{flex:1 1 150px}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;border-radius:6px}
+.ok{background:var(--ok)}.wn{background:var(--wn)}.er{background:var(--er)}
+.pill{display:inline-block;border-radius:20px;padding:1px 10px;font-size:12px;font-weight:600;background:var(--line);white-space:nowrap}.pill.ok{background:#3ecf9a26;color:var(--ok)}.pill.wn{background:#f6bd4a26;color:var(--wn)}.pill.er{background:#f2606d26;color:var(--er)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle}th{color:var(--mu);font-size:12px;font-weight:500}.sc{overflow-x:auto}
+a{color:var(--ac);text-decoration:none}a:hover{text-decoration:underline}#lock{max-width:380px;margin:12vh auto;padding:16px}#lock input{width:100%;margin:6px 0}[hidden]{display:none!important}
+textarea{resize:vertical}details summary{cursor:pointer;user-select:none}.sp{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.pw{font-family:monospace}
+.sh{display:flex;gap:8px;align-items:center;font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--mu);font-weight:700;margin:14px 0 4px}
+.it{padding:7px 10px;margin:4px 0;border-left:3px solid var(--line);background:#8e99b812;border-radius:0 8px 8px 0}.it.video{border-left-color:var(--vid)}.it.audio{border-left-color:var(--aud)}.vk{font-size:11px;padding:1px 7px;border-radius:6px;font-weight:700;margin-left:8px;white-space:nowrap}.vk.video{background:color-mix(in srgb,var(--vid) 18%,transparent);color:var(--vid)}.vk.audio{background:color-mix(in srgb,var(--aud) 18%,transparent);color:var(--aud)}.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}@media(max-width:760px){.two{grid-template-columns:1fr}}.g1{grid-template-columns:1fr}.it .m{color:var(--mu);font-size:12px}.it a.t{color:var(--tx);font-weight:600}.it a.t:hover{color:var(--ac)}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);gap:12px;overflow-x:auto;align-items:start;padding-bottom:10px}
+.col{background:var(--c2);border:1px solid var(--line);border-radius:14px;padding:10px;min-height:130px}
+.mc{background:var(--card);border:1px solid var(--line);border-left:5px solid;border-radius:10px;padding:10px 12px;margin-top:8px;cursor:pointer;transition:.15s}.mc:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.tc{border-top:4px solid}#md{position:fixed;inset:0;background:#000b;overflow:auto;z-index:20;padding:4vh 12px}.mbox{max-width:760px;margin:0 auto}
+html[data-theme=light]{--vid:#4a5ce0;--aud:#c76a00;--bg:#f3f5fb;--gl:#cdd8ff99;--card:#fff;--c2:#f1f4fb;--line:#e0e5f2;--tx:#182036;--mu:#69738f;--sh:0 6px 18px #2a3a7016;color-scheme:light}
+html[data-theme=dark]{--vid:#8fa0ff;--aud:#ffae5c;--bg:#0b1020;--gl:#22306a66;--card:#151c33;--c2:#10162b;--line:#273050;--tx:#eef1fb;--mu:#8e99b8;--sh:0 8px 24px #0005;color-scheme:dark}
+</style></head><body>
+<div id="lock"><div class="card"><h2>MEGA Vault</h2><p class="mu" id="lt">Enter your passphrase to decrypt your data.</p>
+<input id="pw" type="password" placeholder="Passphrase" autocomplete="off"><input id="pw2" type="password" placeholder="Repeat passphrase" hidden autocomplete="off">
+<button style="width:100%;margin-top:6px" onclick="unlock()">Unlock</button><p id="lm" class="mu" style="color:var(--er)"></p>
+<p class="mu">Have a backup file from another device? <label style="color:var(--ac);cursor:pointer">Import it<input type="file" hidden accept=".json" onchange="imp(this)"></label></p></div></div>
+
+<div id="md" hidden onclick="if(event.target===this){tOpen=null;tid=null;R()}"></div><div id="app" hidden><div class="wrap">
+<div class="sp"><h1>MEGA Vault</h1><div><button class="g" id="th" onclick="setTh(curTh()==='dark'?'light':'dark')"></button> <button class="g" onclick="exp()">Export backup</button> <button class="g" onclick="location.reload()">Lock</button></div></div>
+<nav id="nav"><button data-v="dash" class="on">Dashboard</button><button data-v="trades">Trades</button><button data-v="files">Links</button><button data-v="acc">Accounts</button>
+<span class="mu" style="margin-left:auto">Default expiry: <input id="days" type="number" min="1" style="width:64px" onchange="S.days=+this.value||7;save();R()"> days · from <select id="base" onchange="S.base=this.value;save();R()"><option value="mega">MEGA creation date</option><option value="added">date I added it</option></select></span></nav>
+<div id="v"></div></div></div>
+<datalist id="br"></datalist><datalist id="pl"></datalist>
+
+<script src="https://cdn.jsdelivr.net/npm/megajs@1.3.10/dist/main.browser-umd.js"></script>
+<script>
+const $=s=>document.querySelector(s),K='megavault.v1',GB=1073741824,enc=new TextEncoder(),dec=new TextDecoder();
+let S,key,salt,view='dash',editId=null,filt='';
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),uid=()=>Math.random().toString(36).slice(2,10);
+const dt=x=>x?new Date(x).toLocaleDateString('en-GB'):'–',fb=b=>b>=GB?(b/GB).toFixed(2)+' GB':(b/1048576).toFixed(1)+' MB';
+const cls=p=>p>=95?'er':p>=80?'wn':'ok';
+async function derive(pw,s){const m=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:s,iterations:300000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function save(){const iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(S)));localStorage.setItem(K,JSON.stringify({s:b64(salt),i:b64(iv),c:b64(ct)}))}
+const lm=t=>$('#lm').textContent=t;
+if(!localStorage.getItem(K)){$('#pw2').hidden=false;$('#lt').textContent='First time: choose a passphrase (min 8 characters). It encrypts everything. If you forget it, the data cannot be recovered.'}
+$('#pw').onkeydown=$('#pw2').onkeydown=e=>{if(e.key==='Enter')unlock()};
+async function unlock(){const pw=$('#pw').value,raw=localStorage.getItem(K);lm('');
+ if(raw){const o=JSON.parse(raw);salt=ub(o.s);key=await derive(pw,salt);try{S=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(o.i)},key,ub(o.c))))}catch{return lm('Wrong passphrase')}}
+ else{if(pw.length<8||pw!==$('#pw2').value)return lm('Min 8 characters, and both fields must match');salt=crypto.getRandomValues(new Uint8Array(16));key=await derive(pw,salt);S={accounts:[],files:[],days:7};await save()}
+ mig();$('#lock').hidden=true;$('#app').hidden=false;$('#days').value=S.days;$('#base').value=S.base;R();
+ let t;const rs=()=>{clearTimeout(t);t=setTimeout(()=>location.reload(),600000)};['click','keydown'].forEach(e=>addEventListener(e,rs));rs()}
+function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([localStorage.getItem(K)],{type:'application/json'}));a.download='mega-vault-backup.json';a.click()}
+function imp(i){const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.s||!o.i||!o.c)throw 0;if(localStorage.getItem(K)&&!confirm('This replaces the data stored in this browser. Continue?'))return;localStorage.setItem(K,r.result);location.reload()}catch{lm('Not a valid backup file')}};r.readAsText(i.files[0])}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;tOpen=null;R()});
+
+const used=id=>S.files.filter(f=>f.acc===id).reduce((a,f)=>a+f.size,0),
+ basis=f=>S.base!=='added'&&f.mdate?f.mdate:f.added,exd=f=>f.custom?new Date(f.custom+'T23:59:59').getTime():basis(f)+S.days*864e5,
+ left=f=>Math.ceil((exd(f)-Date.now())/864e5),
+ badge=f=>{const d=left(f);return d<=0?'<span class="pill er">EXPIRED</span>':d<=2?`<span class="pill wn">${d}d left</span>`:`<span class="pill ok">${d}d left</span>`},
+ accOf=id=>S.accounts.find(a=>a.id===id);
+
+function R(){$('#br').innerHTML=S.browsers.map(b=>`<option value="${esc(b)}">`).join('');$('#pl').innerHTML=S.places.map(b=>`<option value="${esc(b)}">`).join('');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));try{$('#v').innerHTML=({dash:dashAll,trades:trd,acc:accs,files})[view]()}catch(e){$('#v').innerHTML=`<div class="card"><b>Something went wrong showing this tab.</b><p class="mu">${esc(e.message)}</p></div>`}const m=$('#md'),te=tradeOf(tid),t=tradeOf(tOpen);m.hidden=!(te||t);m.innerHTML=te?`<div class="mbox card"><div class="sp" style="margin-bottom:6px"><h3>Edit trade</h3><button class="g" onclick="tid=null;R()">Close ✕</button></div>${tform(te,6)}</div>`:t?`<div class="mbox"><div class="sp" style="margin-bottom:10px"><span class="mu">Trade details</span><button class="g" style="background:var(--card)" onclick="tOpen=null;R()">Close ✕</button></div>${tcard(t,true)}</div>`:''}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&(tOpen||tid)){tOpen=null;tid=null;R()}});
+
+function dashAll(){return tradeDash()+'<h3 style="margin:18px 0 8px">Storage</h3>'+dash()}function dash(){const A=S.accounts,tot=A.reduce((a,x)=>a+x.total*GB,0),us=A.reduce((a,x)=>a+used(x.id),0),p=tot?us/tot*100:0,C=2*Math.PI*40,
+ exp=S.files.filter(f=>left(f)<=2).length,by={};
+ A.forEach(a=>{(by[a.browser]=by[a.browser]||{u:0,t:0});by[a.browser].u+=used(a.id);by[a.browser].t+=a.total*GB});
+ const soon=[...S.files].sort((a,b)=>exd(a)-exd(b)).slice(0,6);
+ return `<div class="grid">
+ <div class="card stat"><span class="mu">Accounts</span><b>${A.length}</b></div>
+ <div class="card stat"><span class="mu">Total capacity</span><b>${(tot/GB).toFixed(0)} GB</b></div>
+ <div class="card stat"><span class="mu">Used</span><b>${fb(us)}</b></div>
+ <div class="card stat"><span class="mu">Free</span><b>${fb(Math.max(0,tot-us))}</b></div>
+ <div class="card stat"><span class="mu">Expired / expiring (2d)</span><b style="color:var(--${exp?'wn':'ok'})">${exp}</b></div></div>
+ <div class="grid g2" style="margin-top:12px">
+ <div class="card"><h3>Overall usage</h3><div class="sp" style="margin-top:10px"><svg width="130" height="130" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="50" cy="50" r="40" fill="none" stroke="var(--ac)" stroke-width="12" stroke-dasharray="${C*p/100} ${C}" transform="rotate(-90 50 50)"/><text x="50" y="55" text-anchor="middle" fill="var(--tx)" font-size="16" font-weight="700">${p.toFixed(0)}%</text></svg>
+ <div class="mu" style="flex:1">${S.files.length} links tracked<br>${fb(us)} of ${(tot/GB).toFixed(0)} GB used</div></div></div>
+ <div class="card"><h3>Usage by browser / profile</h3>${Object.keys(by).map(k=>{const q=by[k].t?by[k].u/by[k].t*100:0;return `<div style="margin-top:10px"><div class="sp"><span>${esc(k)}</span><span class="mu">${fb(by[k].u)} / ${(by[k].t/GB).toFixed(0)} GB</span></div><div class="bar"><i class="${cls(q)}" style="width:${Math.min(100,q)}%"></i></div></div>`}).join('')||'<p class="mu">No accounts yet.</p>'}</div>
+ <div class="card"><h3>Each account</h3>${A.map(a=>{const q=a.total?used(a.id)/(a.total*GB)*100:0;return `<div style="margin-top:10px"><div class="sp"><span>${esc(a.email)}</span><span class="mu">${q.toFixed(1)}%</span></div><div class="bar"><i class="${cls(q)}" style="width:${Math.min(100,q)}%"></i></div></div>`}).join('')||'<p class="mu">No accounts yet.</p>'}</div>
+ <div class="card"><h3>Next to expire</h3>${soon.map(f=>`<div class="sp" style="margin-top:8px"><span>${esc(f.name)}<br><span class="mu">${esc(accOf(f.acc)?.email||'?')}</span></span>${badge(f)}</div>`).join('')||'<p class="mu">No links yet.</p>'}</div></div>`}
+
+function accs(){const e=S.accounts.find(a=>a.id===editId)||{},A=S.accounts;
+ return `<div class="card"><h3>${e.id?'Edit account':'Add account'}</h3><div class="row">
+ <input id="ae" placeholder="Email" value="${esc(e.email)}"><input id="ap" placeholder="Password" value="${esc(e.pw)}">
+ <input id="ab" list="br" placeholder="Browser / profile" value="${esc(e.browser)}">
+ <select id="apl">${['Free','Pro Lite','Pro I','Pro II','Pro III','Other'].map(x=>`<option${e.plan===x?' selected':''}>${x}</option>`).join('')}</select>
+ <input id="at" type="number" placeholder="Total GB" value="${e.total??20}"><input id="ad" type="date" value="${e.created||''}" title="Date created">
+ <button onclick="saveAcc()">${e.id?'Save':'Add'}</button></div></div>
+ <div class="grid" style="margin-top:12px">${A.map(a=>{const u=used(a.id),q=a.total?u/(a.total*GB)*100:0;return `<div class="card"><div class="sp"><b>${esc(a.email)}</b><span class="pill">${esc(a.plan)}</span></div>
+ <div class="mu" style="margin:4px 0 10px">📍 ${esc(a.browser)}<br>Created ${dt(a.created)} · ${S.files.filter(f=>f.acc===a.id).length} links</div>
+ <div class="bar"><i class="${cls(q)}" style="width:${Math.min(100,q)}%"></i></div><div class="sp mu" style="margin-top:4px"><span>${fb(u)} used · ${q.toFixed(1)}%</span><span>${fb(Math.max(0,a.total*GB-u))} free</span></div>
+ <div class="row"><button class="g" onclick="pwShow(this,'${a.id}')">Show password</button><button class="g" onclick="navigator.clipboard.writeText(accOf('${a.id}').pw)">Copy</button><button class="g" onclick="editId='${a.id}';R()">Edit</button><button class="d" onclick="delAcc('${a.id}')">Delete</button></div></div>`}).join('')||'<p class="mu">Add your first account above.</p>'}</div>`}
+function pwShow(b,id){b.textContent=b.textContent==='Show password'?accOf(id).pw||'(empty)':'Show password';b.className=b.textContent==='Show password'?'g':'g pw'}
+async function saveAcc(){addOpt('browsers',$('#ab').value);const o={email:$('#ae').value.trim(),pw:$('#ap').value,browser:$('#ab').value.trim()||'Unknown',plan:$('#apl').value,total:+$('#at').value||20,created:$('#ad').value};if(!o.email)return;
+ if(editId)Object.assign(accOf(editId),o);else S.accounts.push({id:uid(),...o});editId=null;await save();R()}
+async function delAcc(id){if(!confirm('Delete this account and all its links?'))return;S.accounts=S.accounts.filter(a=>a.id!==id);S.files=S.files.filter(f=>f.acc!==id);await save();R()}
+
+function files(){const opts=S.accounts.map(a=>`<option value="${a.id}">${esc(a.email)} · ${esc(a.browser)}</option>`).join(''),
+ L=S.files.filter(f=>!filt||f.acc===filt).sort((a,b)=>exd(a)-exd(b));
+ return `<div class="card"><h3>Add MEGA link</h3><div class="row"><input id="fu" placeholder="Paste MEGA file or folder link" style="flex:3 1 300px"><select id="fa">${opts}</select><select id="ft"><option value="">No trade</option>${S.trades.map(t=>`<option value="${t.id}">${esc(t.trader)} · ${dt(t.date+'T00:00:00')}</option>`).join('')}</select><input id="fc" type="date" title="Custom expiry (optional)"><button onclick="addFile()">Fetch &amp; add</button></div><p id="fm" class="mu"></p></div>
+ <div class="card sc" style="margin-top:12px"><div class="sp"><h3>Links (${L.length})</h3><select onchange="filt=this.value;R()"><option value="">All accounts</option>${S.accounts.map(a=>`<option value="${a.id}"${filt===a.id?' selected':''}>${esc(a.email)}</option>`).join('')}</select></div>
+ <table><tr><th>Name</th><th>Account</th><th>Size</th><th>Created on MEGA</th><th>Expires</th><th>Custom expiry</th><th></th></tr>
+ ${L.map(f=>`<tr><td><a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.name)}</a>${chips(f)}</td>
+ <td><select onchange="setF('${f.id}','acc',this.value)">${S.accounts.map(a=>`<option value="${a.id}"${a.id===f.acc?' selected':''}>${esc(a.email)}</option>`).join('')}</select><div class="mu">${esc(accOf(f.acc)?.browser||'')}</div></td>
+ <td>${fb(f.size)}</td><td>${dt(f.mdate)}</td><td>${dt(exd(f))} ${badge(f)}<div class="mu">${f.custom?'custom date':'from '+(S.base!=='added'&&f.mdate?'MEGA date':'date added')}</div></td>
+ <td><input type="date" value="${f.custom||''}" onchange="setF('${f.id}','custom',this.value)"></td>
+ <td style="white-space:nowrap"><button class="g" title="Re-read folder contents" onclick="refF('${f.id}')">↻</button> <button class="d" onclick="delF('${f.id}')">✕</button></td></tr>`).join('')||'<tr><td colspan="7" class="mu">No links yet.</td></tr>'}</table></div>`}
+async function setF(id,k,v){S.files.find(f=>f.id===id)[k]=v;await save();R()}
+async function delF(id){if(!confirm('Remove from this list? (The file on MEGA is not touched.)'))return;S.files=S.files.filter(f=>f.id!==id);S.trades.forEach(t=>t.files=t.files.filter(x=>x!==id));await save();R()}
+async function info(u){const f=mega.File.fromURL(u);await f.loadAttributes();const sz=n=>n.children?n.children.reduce((a,c)=>a+sz(c),0):(n.size||0),recs=[],walk=n=>(n.children||[]).forEach(c=>{if(/\{e-\d+\}\s*$/.test(c.name||''))recs.push({name:c.name,size:sz(c),mdate:c.timestamp?c.timestamp*1e3:null});else walk(c)});if(f.directory)walk(f);return{name:f.name||'(unnamed)',size:sz(f),mdate:f.timestamp?f.timestamp*1e3:null,recs}}
+async function refF(id){const f=fileOf(id);try{Object.assign(f,await info(f.url));await save();R()}catch(e){alert('Could not refresh: '+(e.message||e))}}
+async function addFile(){const u=$('#fu').value.trim(),acc=$('#fa').value,m=t=>$('#fm').textContent=t;if(!u)return m('Paste a link first.');if(!acc)return m('Add an account first.');
+ m('Reading MEGA link…');let d;
+ try{d=await info(u)}catch(e){if(!confirm('Could not read the link ('+(e.message||e)+'). Add it manually?'))return m('');const n=prompt('Name:'),s=parseFloat(prompt('Size in GB:','0'));if(!n)return m('');d={name:n,size:(s||0)*GB,mdate:null}}
+ const fid=uid();S.files.push({id:fid,url:u,...d,acc,added:Date.now(),custom:$('#fc').value||''});let ti=$('#ft').value,note='';const q=parse(d.name);if(!ti&&q.trader){const t=S.trades.filter(x=>x.trader.toLowerCase()===q.trader.toLowerCase()).sort((a,b)=>b.date.localeCompare(a.date))[0];if(t){ti=t.id;note=' (auto-attached to '+t.trader+')'}}if(ti)tradeOf(ti).files.push(fid);await save();R();$('#fm').textContent='Added: '+d.name+note+(d.recs&&d.recs.length?' · '+d.recs.length+' Encora recordings found':'')}
+
+const curTh=()=>document.documentElement.dataset.theme||((window.matchMedia&&matchMedia('(prefers-color-scheme:light)').matches)?'light':'dark'),lbl=()=>$('#th').textContent=curTh()==='dark'?'☀️ Light':'🌙 Dark';
+function setTh(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('mv.theme',t)}catch{}lbl()}
+try{const s=localStorage.getItem('mv.theme');if(s)document.documentElement.dataset.theme=s}catch{}lbl();
+function mig(){S.base=S.base||'mega';S.trades=S.trades||[];S.places=S.places||['Encora/Email','Discord','Reddit','Tumblr'];S.browsers=S.browsers||['Chrome (personal profile)','Zen (1)','Helium (private profile)'];S.accounts.forEach(a=>addOpt('browsers',a.browser))}
+function addOpt(k,v){v=(v||'').trim();if(v&&!S[k].some(x=>x.toLowerCase()===v.toLowerCase()))S[k].push(v)}
+let tF='',tq='',tid=null,tOpen=null,tV='cards';
+const ST=[['A','Inquiry sent','#d9ead3','#274e13'],['B','Pending my links','#b6c99a','#1f3a12'],['C',"Awaiting trader's links",'#6f7f62','#fff'],['D','Completed','#e3e3e3','#333'],['E','No response','#3a3a3a','#fff'],['F','Failed','#f4c7c3','#a61c1c']],
+ stOf=k=>ST.find(s=>s[0]===k)||ST[0],stS=k=>`background:${stOf(k)[2]};color:${stOf(k)[3]}`,
+ PC={'Encora/Email':['#b86b77','#fff'],Discord:['#a14f5a','#fff'],Reddit:['#7a5c5c','#fff'],Tumblr:['#d9a7ad','#4a2a2f']},
+ plS=n=>{const c=PC[n]||[`hsl(${[...n].reduce((a,x)=>a+x.charCodeAt(0),0)*37%360} 35% 42%)`,'#fff'];return `background:${c[0]};color:${c[1]}`},
+ pill=(t,s)=>`<span class="pill" style="${s}">${esc(t)}</span>`,
+ ds=t=>{if('DF'.includes(t.stage))return null;const x=Math.floor((Date.now()-new Date(t.date+'T00:00:00'))/864e5);return isNaN(x)?null:Math.max(0,x)},
+ link=u=>/^https?:\/\//i.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">open ↗</a>`:esc(u||''),
+ tradeOf=id=>S.trades.find(t=>t.id===id),fileOf=id=>S.files.find(f=>f.id===id),
+ ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),today=()=>ymd(new Date());
+function parse(n){let m=n.match(/^(.+?)['’]s Trade$/i);if(m)return{trader:m[1].trim()};m=n.match(/\{e-(\d+)\}\s*$/);if(!m)return{};const p=n.replace(/\s*-?\s*\{e-\d+\}\s*$/,'').split(' - ').map(s=>s.trim());return{show:p[0],tour:p[1],date:p[2],master:p[3],kind:p[4],gift:p[5],eid:m[1]}}
+function chips(f){return chips0(f)+(f.recs&&f.recs.length?recBox(f,1):'')}function chips0(f){const p=parse(f.name),t=S.trades.filter(x=>x.files.includes(f.id));return `<div class="mu">${[p.tour,p.date,p.master,p.kind,p.gift,p.eid&&'e-'+p.eid].filter(Boolean).map(esc).join(' · ')}</div>${t.map(x=>`<span class="pill" style="margin:2px 2px 0 0">🤝 ${esc(x.trader)}</span>`).join('')}`}
+function tradeDash(){const T=S.trades,open=T.filter(t=>'ABC'.includes(t.stage)),fu=open.filter(t=>ds(t)>=7&&'AC'.includes(t.stage)).sort((a,b)=>ds(b)-ds(a)),pl={};T.forEach(t=>{const k=t.place||'None';pl[k]=(pl[k]||0)+1});
+ const bar=(l,c,s)=>`<div style="margin-top:8px"><div class="sp"><span>${l}</span><span class="mu">${c}</span></div><div class="bar"><i style="width:${T.length?c/T.length*100:0}%;${s}"></i></div></div>`;
+ return `<div class="grid"><div class="card stat"><span class="mu">Trades</span><b>${T.length}</b></div><div class="card stat"><span class="mu">Open (A–C)</span><b>${open.length}</b></div><div class="card stat"><span class="mu">Completed</span><b style="color:var(--ok)">${T.filter(t=>t.stage==='D').length}</b></div><div class="card stat"><span class="mu">Follow up (7d+)</span><b style="color:var(--${fu.length?'wn':'ok'})">${fu.length}</b></div></div>
+ <div class="grid g2" style="margin-top:12px"><div class="card"><h3>Trades by stage</h3>${ST.map(s=>bar(s[0]+' - '+s[1],T.filter(t=>t.stage===s[0]).length,`background:${s[2]}`)).join('')}</div>
+ <div class="card"><h3>Trades by place</h3>${Object.keys(pl).map(k=>bar(esc(k),pl[k],plS(k).split(';')[0])).join('')||'<p class="mu">No trades yet.</p>'}</div>
+ <div class="card"><h3>Needs a follow-up</h3>${fu.slice(0,6).map(t=>`<div class="sp" style="margin-top:8px"><span>${esc(t.trader)}<br><span class="mu">${esc(stOf(t.stage)[1])}</span></span><span class="pill wn">${ds(t)}d</span></div>`).join('')||'<p class="mu">Nothing waiting.</p>'}</div></div>`}
+const dsb=t=>{const d=ds(t);return d==null?'':`<span class="pill ${d>=14?'er':d>=7?'wn':''}">${d}d since request</span>`},
+ stars=r=>!r?'':(r>=1&&r<=5)?`<span style="color:var(--wn)">${'★'.repeat(Math.round(r))}${'☆'.repeat(5-Math.round(r))}</span>`:`<span style="color:var(--wn)">★ ${esc(r)}</span>`;
+function items(s){return (s||'').split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!/^[+\-–=*•·|_~]+$/.test(x)).map(l=>{const m=l.match(/https?:\/\/\S+/),url=m?m[0]:'';if(!url&&/:$/.test(l))return{h:l.replace(/:$/,'')};const r=l.replace(url,'').replace(/[\s\-–|]+$/,'').trim(),p=r.split(/\s+-\s+|\s*\|\s*/).map(x=>x.trim()).filter(Boolean);const k=p.slice(1).find(x=>/^(video|audio)$/i.test(x));return{t:p[0]||url,m:p.slice(1).filter(x=>x!==k).join(' · '),url,k:k&&k.toLowerCase()}})}
+const nIt=s=>items(s).filter(i=>!i.h).length;
+const KB={video:'🎬 Video',audio:'🎧 Audio'};
+function recRow(r){const p=parse(r.name);if(!p.eid)return '';const k=/^(video|audio)$/i.test(p.kind||'')?p.kind.toLowerCase():'';return `<div class="it ${k}"><a class="t" href="https://encora.it/recordings/${p.eid}" target="_blank" rel="noopener noreferrer">${esc(p.show)} ↗</a>${k?`<span class="vk ${k}">${KB[k]}</span>`:''}<div class="m">${[p.tour,p.date,p.master,p.gift,fb(r.size)].filter(Boolean).map(esc).join(' · ')}</div></div>`}
+function recBox(f,closed){const v=f.recs.filter(r=>/ - Video - /i.test(r.name)).length,a=f.recs.filter(r=>/ - Audio - /i.test(r.name)).length;return `<details${closed?'':' open'} style="margin-top:8px"><summary class="mu">📦 ${f.recs.length} recordings in folder${v?` · 🎬 ${v}`:''}${a?` · 🎧 ${a}`:''}</summary>${f.recs.map(recRow).join('')}</details>`}
+function lines(s,have){return items(s).map(i=>{const id=((i.url||'').match(/recordings\/(\d+)/)||[])[1],ok=have&&id&&have.has(id);return i.h?`<div class="mu" style="margin-top:10px;font-weight:700">${esc(i.h)}</div>`:`<div class="it ${i.k||''}">${/^https?:\/\//i.test(i.url)?`<a class="t" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${esc(i.t)} ↗</a>`:`<span style="font-weight:600">${esc(i.t)}</span>`}${i.k?`<span class="vk ${i.k}">${KB[i.k]}</span>`:''}${ok?'<span class="vk" style="background:#3ecf9a26;color:var(--ok)">✓ in my folder</span>':''}${i.m?`<div class="m">${esc(i.m)}</div>`:''}</div>`}).join('')}
+function sec(l,s,have){const L=items(s).filter(i=>!i.h),v=L.filter(i=>i.k==='video').length,a=L.filter(i=>i.k==='audio').length;
+ return `<div class="sh">${l} <span class="pill">${L.length}</span>${v?`<span class="vk video" style="margin:0">🎬 ${v}</span>`:''}${a?`<span class="vk audio" style="margin:0">🎧 ${a}</span>`:''}</div>${L.length?lines(s,have):'<div class="mu">Nothing listed</div>'}`}
+const lk=s=>esc(s).replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${u.length>45?u.slice(0,45)+'…':u}</a>`);
+function tcard(t,all){const fl=t.files.map(fileOf).filter(Boolean),av=S.files.filter(f=>!t.files.includes(f.id)),have=new Set(fl.flatMap(f=>(f.recs||[]).map(r=>parse(r.name).eid)));
+ return `<div class="card tc" style="border-top-color:${stOf(t.stage)[2]}"><div class="sp"><h3>${esc(t.trader)}</h3><select style="${stS(t.stage)};border:0;border-radius:20px;font-weight:700" onchange="setT('${t.id}','stage',this.value)">${ST.map(s=>`<option value="${s[0]}"${t.stage===s[0]?' selected':''}>${s[0]} - ${s[1]}</option>`).join('')}</select></div>
+ <div class="mu" style="margin:8px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center">${pill(t.place||'No place',plS(t.place||''))}<span>${dt(t.date+'T00:00:00')}</span><span>· started by ${esc(t.init)}</span>${dsb(t)}${stars(t.rating)}</div>
+ ${t.want||t.offer?`<div class="two"><div>${sec('I want',t.want)}</div><div>${sec('Trader wants',t.offer,have)}</div></div>`:''}
+ ${t.notes?`<div class="sh">Notes</div><div style="white-space:pre-wrap;color:var(--mu)">${lk(t.notes)}</div>`:''}
+ ${t.list||t.gmail?`<div class="sh">Links</div><div>${t.list?`Their list: ${link(t.list)} &nbsp;`:''}${t.gmail?`Gmail: ${link(t.gmail)}`:''}</div>`:''}
+ ${fl.length?`<div class="sh">My MEGA links</div>`:''}<div>${fl.map(f=>`<span class="pill" style="margin:2px;font-weight:500">📁 <a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.name.slice(0,40))}</a> · ${fb(f.size)} · 📍${esc(accOf(f.acc)?.browser||'?')} <a href="#" onclick="detach('${t.id}','${f.id}');return false">✕</a></span>`).join('')}</div>${fl.map(f=>f.recs&&f.recs.length?recBox(f):'').join('')}
+ <div class="row"><select id="at_${t.id}"><option value="">Attach existing link…</option>${av.map(f=>`<option value="${f.id}">${esc(f.name.slice(0,50))}</option>`).join('')}</select><button class="g" onclick="attach('${t.id}')">Attach</button><button class="g" onclick="tid='${t.id}';tOpen=null;R()">Edit</button><button class="d" onclick="delT('${t.id}')">✕</button></div></div>`}
+const mini=t=>`<div class="mc" style="border-left-color:${stOf(t.stage)[2]}" onclick="tOpen='${t.id}';R()"><div class="sp"><b>${esc(t.trader)}</b>${ds(t)==null?'':`<span class="pill ${ds(t)>=14?'er':ds(t)>=7?'wn':''}">${ds(t)}d</span>`}</div>
+ <div style="margin:6px 0">${pill(t.place||'No place',plS(t.place||''))} <span class="mu">${dt(t.date+'T00:00:00')}</span></div>
+ <div class="mu">📥 ${nIt(t.want)} want · 📤 ${nIt(t.offer)} give${t.files.length?` · 📁 ${t.files.length}`:''} ${stars(t.rating)}</div></div>`;
+function tform(e,r){return `<div class="row"><input id="td" type="date" value="${e.date}"><input id="tt" placeholder="Trader" value="${esc(e.trader)}">
+ <select id="ts">${ST.map(s=>`<option value="${s[0]}"${e.stage===s[0]?' selected':''}>${s[0]} - ${s[1]}</option>`).join('')}</select>
+ <select id="ti">${['Me','Them'].map(x=>`<option${e.init===x?' selected':''}>${x}</option>`).join('')}</select>
+ <input id="tp" list="pl" placeholder="Place (type a new one to add it)" value="${esc(e.place)}">
+ <select id="tr"><option value="">Rating</option>${[1,2,3,4,5,...(e.rating>5?[+e.rating]:[])].map(n=>`<option${+e.rating===n?' selected':''}>${n}</option>`).join('')}</select></div>
+ <div class="row"><textarea id="tw" rows="${r}" placeholder="I want (one item per line, paste Encora links)">${esc(e.want)}</textarea><textarea id="to" rows="${r}" placeholder="Trader wants (one item per line)">${esc(e.offer)}</textarea><textarea id="tn" rows="${r}" placeholder="Notes">${esc(e.notes)}</textarea></div>
+ <div class="row"><input id="tl" placeholder="Trader's list (link or text)" value="${esc(e.list)}"><input id="tg" placeholder="Gmail link" value="${esc(e.gmail)}"><button onclick="saveT()">${e.id?'Save':'Add trade'}</button>${e.id?'<button class="g" onclick="tid=null;R()">Cancel</button>':''}</div>`}
+function trd(){const cnt=k=>S.trades.filter(t=>t.stage===k).length,act=cnt('A')+cnt('B')+cnt('C');
+ return `<details class="card"><summary><b>＋ New trade</b></summary>${tid?'':tform({date:today(),stage:'A',init:'Me',rating:''},3)}</details>
+ <details class="card" style="margin-top:12px"><summary>Paste from my old spreadsheet</summary><p class="mu">Copy the rows in Sheets (same 12 columns, same order) and paste. Dates are read as DD/MM/YYYY.</p><textarea id="imp" rows="4" style="width:100%"></textarea><div class="row"><button onclick="impT()">Import rows</button><span id="im" class="mu"></span></div></details>
+ <div class="row" style="margin:14px 0 0;align-items:center">${[['','All',S.trades.length],['ACTIVE','Active (A–C)',act],...ST.map(s=>[s[0],s[0]+' - '+s[1],cnt(s[0])])].map(([k,l,c])=>`<button class="g${tF===k?' on':''}" style="flex:0 0 auto" onclick="tF='${k}';R()">${esc(l)} (${c})</button>`).join('')}
+ <span style="flex:1 1 20px"></span><button class="g${tV==='board'?' on':''}" style="flex:0 0 auto" onclick="tV='board';R()">▦ Board</button><button class="g${tV==='cards'?' on':''}" style="flex:0 0 auto" onclick="tV='cards';R()">☰ Cards</button></div>
+ <div class="row"><input placeholder="Search trader, items, notes…" value="${esc(tq)}" oninput="tq=this.value;$('#tl2').innerHTML=tlist()"></div>
+ <div id="tl2" style="margin-top:14px">${tlist()}</div>`}
+function tlist(){const q=tq.toLowerCase(),L=S.trades.filter(t=>(!tF||(tF==='ACTIVE'?'ABC'.includes(t.stage):t.stage===tF))&&(!q||[t.trader,t.want,t.offer,t.notes,t.place].join(' ').toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date));
+ if(!L.length)return '<p class="mu">No trades here yet.</p>';
+ if((!tF||tF==='ACTIVE')&&tV==='board'){const cols=tF==='ACTIVE'?ST.slice(0,3):ST;return `<div class="board">${cols.map(s=>{const c=L.filter(t=>t.stage===s[0]);return `<div class="col"><div class="sp"><span class="pill" style="${stS(s[0])}">${s[0]} - ${s[1]}</span><span class="mu">${c.length}</span></div>${c.map(t=>{try{return mini(t)}catch(e){return `<div class="mc">${esc(t.trader)}: ${esc(e.message)}</div>`}}).join('')||'<p class="mu" style="margin:10px 0 0">—</p>'}</div>`}).join('')}</div>`}
+ return `<div class="grid g1">${L.map(t=>{try{return tcard(t,false)}catch(e){return `<div class="card">Could not display trade "${esc(t.trader)}": ${esc(e.message)} <button class="d" onclick="delT('${t.id}')">Delete trade</button></div>`}}).join('')}</div>`}
+async function saveT(){const o={date:$('#td').value||today(),trader:$('#tt').value.trim(),stage:$('#ts').value,init:$('#ti').value,place:$('#tp').value.trim(),rating:+$('#tr').value||'',want:$('#tw').value,offer:$('#to').value,notes:$('#tn').value,list:$('#tl').value.trim(),gmail:$('#tg').value.trim()};if(!o.trader)return;addOpt('places',o.place);if(tid)Object.assign(tradeOf(tid),o);else S.trades.push({id:uid(),files:[],...o});tid=null;await save();R()}
+async function setT(id,k,v){tradeOf(id)[k]=v;await save();R()}
+async function delT(id){if(!confirm('Delete this trade? (Links stay in your library.)'))return;tOpen=null;S.trades=S.trades.filter(t=>t.id!==id);await save();R()}
+async function attach(id){const v=$('#at_'+id).value;if(!v)return;tradeOf(id).files.push(v);await save();R()}
+async function detach(id,f){const t=tradeOf(id);t.files=t.files.filter(x=>x!==f);await save();R()}
+function pd(s){s=(s||'').trim();const m=s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})$/);if(m)return `${m[3].length==2?'20'+m[3]:m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;const d=new Date(s);return isNaN(d)?today():ymd(d)}
+function tsv(t){const r=[];let row=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"'&&!c)q=true;else if(ch==='\t'){row.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;row.push(c);r.push(row);row=[];c=''}else c+=ch}if(c||row.length){row.push(c);r.push(row)}return r}
+async function impT(){let n=0;for(const r of tsv($('#imp').value)){if(!(r[1]||'').trim()||/^date$/i.test((r[0]||'').trim()))continue;const sm=/^\s*([A-F])\b/i.exec(r[2]||''),st=sm?sm[1].toUpperCase():(ST.find(s=>(r[2]||'').toLowerCase().includes(s[1].toLowerCase()))||ST[0])[0],i=(r[3]||'').trim();addOpt('places',r[4]);
+ S.trades.push({id:uid(),files:[],date:pd(r[0]),trader:r[1].trim(),stage:st,init:!i||/^(me|i|myself)$/i.test(i)?'Me':'Them',place:(r[4]||'').trim(),want:r[6]||'',offer:r[7]||'',rating:(String(r[8]||'').match(/★/g)||[]).length||parseInt(r[8])||'',notes:r[9]||'',list:(r[10]||'').trim(),gmail:(r[11]||'').trim()});n++}await save();R();$('#im').textContent=n+' trades imported'}
+</script></body></html>
