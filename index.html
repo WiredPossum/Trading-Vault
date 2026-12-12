@@ -134,6 +134,8 @@ button.tab .tc2{background:var(--c2);color:var(--mu)}button.tab.on .tc2{backgrou
 .stars{display:inline-flex;align-items:center;gap:2px;color:var(--wn);line-height:1}.star{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;opacity:.45;flex:none}.star.on{fill:currentColor;opacity:1}.stars b{font-size:13px;margin-left:2px}
 .st .star{width:36px;height:36px;fill:currentColor;opacity:1}
 .dd.mini{min-width:0}.dd.mini .ddb{height:auto;width:auto;padding:2px 8px 2px 2px;border-color:transparent;background:transparent;gap:4px;border-radius:20px}.dd.mini .ddb:hover{border-color:var(--line);background:var(--card)}.dd.mini .ddm{min-width:230px}
+@media(min-width:701px){.sheet{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.5fr) minmax(0,.9fr) minmax(0,1.3fr) minmax(0,1.1fr)}}
+.sheet textarea{min-height:340px;font-size:14px;line-height:1.5}
 </style></head><body>
 <div id="lock"><div class="card"><h2>Trading Vault</h2><p class="mu" id="lt">Enter your passphrase to decrypt your data.</p>
 <input id="pw" type="password" placeholder="Passphrase" autocomplete="off"><input id="pw2" type="password" placeholder="Repeat passphrase" hidden autocomplete="off">
@@ -188,7 +190,7 @@ const used=id=>S.files.filter(f=>f.acc===id).reduce((a,f)=>a+f.size,0),
  accOf=id=>S.accounts.find(a=>a.id===id);
 
 function R(){hq=view==='trades'?tq:view==='files'?fq:'';chkOver();chrome();$('#br').innerHTML=S.browsers.map(b=>`<option value="${esc(b)}">`).join('');$('#pl').innerHTML=S.places.map(b=>`<option value="${esc(b)}">`).join('');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));try{$('#v').innerHTML=({dash:home,trades:trd,acc:accs,files})[view]()}catch(e){$('#v').innerHTML=`<div class="card"><b>Something went wrong showing this tab.</b><p class="mu">${esc(e.message)}</p></div>`}const m=$('#md'),nw=tid==='new',te=nw?{date:today(),stage:'A',init:'Me',place:'Encora/Email',rating:''}:tradeOf(tid),t=tradeOf(tOpen),dn=tradeOf(tdone);m.hidden=!(te||t||dn||impOpen||calOpen);
-m.innerHTML=dn?doneBox(dn):impOpen?impBox():calOpen?calBox():te?`<div class="mbox card" style="max-width:940px"><div class="sp" style="margin-bottom:10px"><h3>${nw?'New trade':'Edit trade'}</h3><button class="g" onclick="tid=null;R()">Close ✕</button></div>${tform(te,6)}</div>`:t?`<div class="mbox" style="max-width:1100px"><div class="sp" style="margin-bottom:10px"><span class="mu">Trade details</span><button class="g" style="background:var(--card)" onclick="tOpen=null;R()">Close ✕</button></div>${tcard(t,true)}</div>`:''}
+m.innerHTML=dn?doneBox(dn):impOpen?impBox():calOpen?calBox():te?`<div class="mbox card" style="max-width:1280px"><div class="sp" style="margin-bottom:10px"><h3>${nw?'New trade':'Edit trade'}</h3><button class="g" onclick="tid=null;R()">Close ✕</button></div>${tform(te,14)}</div>`:t?`<div class="mbox" style="max-width:1100px"><div class="sp" style="margin-bottom:10px"><span class="mu">Trade details</span><button class="g" style="background:var(--card)" onclick="tOpen=null;R()">Close ✕</button></div>${tcard(t,true)}</div>`:''}
 function closeM(){tOpen=null;tid=null;tdone=null;impOpen=false;calOpen=false;R()}
 $('#gk').textContent=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent)?'⌘ K':'Ctrl K';
 function gsearch(v){if(view==='files'){fq=v;R()}else{tq=v;if(view!=='trades'){view='trades';R()}else{hq=tq;$('#tl2').innerHTML=tlist()}}}
