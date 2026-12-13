@@ -199,11 +199,12 @@ html[data-theme=dark] :is(button,.logo,.ddb:has(+.ddm:not([hidden])),input:focus
 .lk.dead{opacity:.6}.sm{padding:3px 9px;font-size:12px;height:auto;margin-top:4px;white-space:nowrap}
 
 .scv{overflow:visible}@media(max-width:1000px){.scv{overflow-x:auto}}
-.lt td{padding:14px 10px}.lt th{padding:10px}
-.lt th:nth-child(2){width:260px}.lt th:nth-child(3){width:130px}.lt th:nth-child(4){width:220px}.lt th:nth-child(5){width:170px}.lt th:last-child{width:150px}
-.lt .dd{min-width:0;width:100%}.lt .ddb{height:38px;font-size:13.5px}.lt input[type=date]{height:38px}
+.ltb td{padding:14px 10px}.ltb th{padding:10px}
+.ltb th:nth-child(2){width:260px}.ltb th:nth-child(3){width:130px}.ltb th:nth-child(4){width:220px}.ltb th:nth-child(5){width:170px}.ltb th:last-child{width:150px}
+.ltb .dd{min-width:0;width:100%}.ltb .ddb{height:38px;font-size:13.5px}.ltb input[type=date]{height:38px}
 .exl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .act{display:flex;gap:8px;justify-content:flex-end;align-items:center}.act>button{height:38px;padding:0 14px;display:inline-flex;align-items:center;gap:6px}.act>.ib{width:38px;min-width:38px;padding:0;justify-content:center}
+.ltb{width:100%}.ltb td:nth-child(3) .mu{white-space:nowrap}.ltb td:first-child{min-width:220px}
 </style></head><body>
 <div id="lock" hidden><div class="card"><h2>One last time</h2><p class="mu">Trading Vault no longer uses a passphrase. Enter your old one once so your saved data can be unlocked and kept without it.</p>
 <input id="pw" type="password" placeholder="Old passphrase" autocomplete="off"><button style="width:100%;margin-top:6px" onclick="unlock()">Unlock and remove the passphrase</button><p id="lm" class="mu" style="color:var(--er)"></p></div></div>
@@ -359,7 +360,7 @@ function files(){const opts=S.accounts.map(a=>`<option value="${a.id}">${esc(a.e
  L=S.files.filter(f=>(fTab==='del'?f.deleted:!f.deleted)&&(!filt||f.acc===filt)&&(!fq||[f.name,accOf(f.acc)?.email,accOf(f.acc)?.browser,...(f.recs||[]).map(r=>r.name)].join(' ').toLowerCase().includes(fq.toLowerCase()))).sort((a,b)=>exd(a)-exd(b));
  return `<div class="card"><h3>Add MEGA link</h3><div class="row"><input id="fu" placeholder="Paste MEGA file or folder link" style="flex:3 1 300px">${dsel('fa',S.accounts[0]?.id||'',S.accounts.map(a=>[a.id,a.email+' · '+a.browser]))}${dsel('ft','',[['','No trade'],...S.trades.filter(t=>t.stage!=='D').map(t=>[t.id,t.trader+' · '+dt(t.date+'T00:00:00')])])}<input id="fc" type="date" title="Custom expiry (optional)"><button onclick="addFile()">Fetch &amp; add</button></div><p id="fm" class="mu"></p></div>
  <div class="card" style="margin-top:12px"><div class="sp"><div class="tabs"><button class="tab${fTab!=='del'?' on':''}" onclick="fTab='live';R()">Links <span class="tc2">${S.files.filter(f=>!f.deleted).length}</span></button><button class="tab${fTab==='del'?' on':''}" onclick="fTab='del';R()">Deleted links <span class="tc2">${S.files.filter(f=>f.deleted).length}</span></button></div>${dsel('f_ac',filt,[['','All accounts'],...S.accounts.map(a=>[a.id,a.email])],v=>{filt=v;R()})}</div>
- ${fTab==='del'?delTbl(L):`<div class="sc scv"><table class="lt"><tr><th>Name</th><th>Account</th><th>Size</th><th>Expires</th><th>Custom expiry</th><th></th></tr>
+ ${fTab==='del'?delTbl(L):`<div class="sc scv"><table class="ltb"><tr><th>Name</th><th>Account</th><th>Size</th><th>Expires</th><th>Custom expiry</th><th></th></tr>
  ${L.map(f=>`<tr><td><a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${hl(parse(f.name).show||f.name)}</a>${chips(f)}</td>
  <td>${dsel('fa_'+f.id,f.acc,S.accounts.map(a=>[a.id,a.email]),v=>setF(f.id,'acc',v))}<div class="mu">${hl(accOf(f.acc)?.browser||'')}</div></td>
  <td><b>${fb(f.size)}</b><div class="mu">Created ${dt(f.mdate)}</div></td><td><div class="exl"><b>${dt(exd(f))}</b> ${badge(f)}</div><div class="mu">${f.custom?'custom date':'from '+(S.base!=='added'&&f.mdate?'MEGA date':'date added')}</div>${delBtn(f)}</td>
@@ -502,7 +503,7 @@ function expSty(d){const c=expCol(d);return `background:color-mix(in srgb,${c} 2
 function delBtn(f){return f.deleted||left(f)>0?'':`<div><button class="g sm" onclick="markDel('${f.id}')">${ic('check')} Confirm deleted</button></div>`}
 async function markDel(id){if(!confirm('Confirm this link was deleted on MEGA? It moves to "Deleted links" but stays on its trade.'))return;const f=fileOf(id);f.deleted=true;f.delAt=Date.now();await save();R()}
 async function restF(id){const f=fileOf(id);delete f.deleted;delete f.delAt;await save();R()}
-function delTbl(L){return `<div class="sc"><table class="lt"><tr><th>Name</th><th>Account</th><th>Size</th><th>Deleted on</th><th></th></tr>${L.map(f=>`<tr><td><b>${hl(parse(f.name).show||f.name)}</b>${chips(f)}</td><td>${esc(accOf(f.acc)?.email||'')}<div class="mu">${hl(accOf(f.acc)?.browser||'')}</div></td><td>${fb(f.size)}</td><td>${dt(f.delAt)}</td><td><div class="act"><button class="g" onclick="restF('${f.id}')">${ic('refresh')} Restore</button><button class="d ib" title="Remove from list" onclick="delF('${f.id}')">${ic('x')}</button></div></td></tr>`).join('')||'<tr><td colspan="5" class="mu">No deleted links yet. Links you confirm as deleted show up here.</td></tr>'}</table></div>`}
+function delTbl(L){return `<div class="sc"><table class="ltb"><tr><th>Name</th><th>Account</th><th>Size</th><th>Deleted on</th><th></th></tr>${L.map(f=>`<tr><td><b>${hl(parse(f.name).show||f.name)}</b>${chips(f)}</td><td>${esc(accOf(f.acc)?.email||'')}<div class="mu">${hl(accOf(f.acc)?.browser||'')}</div></td><td>${fb(f.size)}</td><td>${dt(f.delAt)}</td><td><div class="act"><button class="g" onclick="restF('${f.id}')">${ic('refresh')} Restore</button><button class="d ib" title="Remove from list" onclick="delF('${f.id}')">${ic('x')}</button></div></td></tr>`).join('')||'<tr><td colspan="5" class="mu">No deleted links yet. Links you confirm as deleted show up here.</td></tr>'}</table></div>`}
 function expIn(y,m){const o={};S.files.forEach(f=>{if(f.deleted)return;const d=new Date(exd(f));if(d.getFullYear()===y&&d.getMonth()===m)(o[d.getDate()]=o[d.getDate()]||[]).push(f)});return o}
 function calNav(n){calMo+=n;if(calMo<0){calMo=11;calY--}else if(calMo>11){calMo=0;calY++}calSel=null;R()}
 function calToday(){const n=new Date();calY=n.getFullYear();calMo=n.getMonth();calSel=null;R()}
