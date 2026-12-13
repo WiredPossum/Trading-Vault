@@ -152,11 +152,8 @@ button.tab .tc2{background:var(--c2);color:var(--mu)}button.tab.on .tc2{backgrou
 <main><div class="page"><header class="top"><div><div class="mu cap" id="pd"></div><h1 id="pt"></h1></div><div class="tr"><div class="gsrch"><i data-ic="search"></i><input id="gs" placeholder="Search your vault" autocomplete="off" oninput="gsearch(this.value)"><kbd id="gk">Ctrl K</kbd></div><button class="g ib" id="syncb" onclick="syncClick()"></button><button class="g ib" id="th" onclick="setTh(curTh()==='dark'?'light':'dark')"></button><button class="g" id="impb" title="Paste rows from your old spreadsheet" onclick="impOpen=true;R()"><i data-ic="download"></i> Import</button><button onclick="newT()"><i data-ic="plus"></i> New trade</button></div></header><div id="v"></div></div></main></div>
 <datalist id="br"></datalist><datalist id="pl"></datalist>
 
-<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="https://cdn.jsdelivr.net/npm/megajs@1.3.10/dist/main.browser-umd.js"></script>
 <script>
-/* Google Drive backup: paste your OAuth Client ID between the quotes (setup steps are inside the app, under Cloud backup) */
-const GCLIENT='';
 const $=s=>document.querySelector(s),K='megavault.v1',GB=1073741824,enc=new TextEncoder(),dec=new TextDecoder();
 const ICONS={copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',video:'<path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/>',audio:'<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',note:'<path d="M15 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M8 13h8M8 17h5"/>',folder:'<path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/>',pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',check:'<path d="M20 6 9 17l-5-5"/>',warn:'<path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M12 9v4M12 17h.01"/>',user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',down:'<path d="M12 5v14M19 12l-7 7-7-7"/>',up:'<path d="M12 19V5M5 12l7-7 7 7"/>',box:'<path d="m7.5 4.3 9 5.2M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',plus:'<path d="M12 5v14M5 12h14"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'};
 function ic(n){return `<svg class="i" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`}
@@ -181,56 +178,81 @@ function loadPlain(){try{const o=JSON.parse(localStorage.getItem(P)||'null');ret
 function boot(){const o=loadPlain();if(o){S=o.d;start();return}
  if(localStorage.getItem(K)){$('#lock').hidden=false;return}
  S={accounts:[],files:[],days:7};localStorage.setItem(P,JSON.stringify({v:2,ts:0,d:S}));start()}
-function start(){mig();$('#lock').hidden=true;$('#app').hidden=false;$('#days').value=S.days;$('#base').value=S.base;R();syncUI();
- if(gOn())addEventListener('click',()=>{if(gOn()&&!gValid()&&!gBusy)gAuth(true)},{once:true});if(gPend){gPend=0;gSync()}}
+function start(){mig();$('#lock').hidden=true;$('#app').hidden=false;$('#days').value=S.days;$('#base').value=S.base;R();syncUI();if(gOn())gSync()}
 async function unlock(){const pw=$('#pw').value;lm('');let o;try{o=JSON.parse(localStorage.getItem(K))}catch{return lm('Could not read the saved data.')}
  try{const k=await derive(pw,ub(o.s));S=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(o.i)},k,ub(o.c))))}catch{return lm('Wrong passphrase')}
  PW=pw;await save();start()}
 function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([localStorage.getItem(P)||JSON.stringify({v:2,ts:Date.now(),d:S})],{type:'application/json'}));a.download='trading-vault-backup.json';a.click()}
 function imp(i){const r=new FileReader();r.onload=async()=>{try{const o=JSON.parse(r.result);let d;if(o.d)d=o.d;else if(o.c){const pw=prompt('This backup is encrypted. Enter its passphrase:');if(!pw)return;const k=await derive(pw,ub(o.s));d=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(o.i)},k,ub(o.c))))}else throw 0;
  if(!confirm('This replaces the data in this browser with the backup. Continue?'))return;localStorage.setItem(P,JSON.stringify({v:2,ts:Date.now(),d}));location.reload()}catch{alert('Could not read that backup file.')}};r.readAsText(i.files[0])}
-/* ================= Google Drive backup (encrypted blob in the hidden appDataFolder) ================= */
+/* ================= Cloud sync through your own Google Apps Script (keeps trading-vault.json in your Drive) ================= */
 Object.assign(ICONS,{cloud:'<path d="M17.5 19a4.5 4.5 0 1 0-1.1-8.9A6 6 0 0 0 4.7 12 3.5 3.5 0 0 0 6.5 19Z"/>',sync:'<path d="M21 12a9 9 0 0 0-15-6.7L3 8M3 3v5h5M3 12a9 9 0 0 0 15 6.7L21 16M21 21v-5h-5"/>',cog:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>'});
-let syncOpen=false,PW='',gTok='',gExp=0,gTC=null,gSt='idle',gMsg='',gT=null,gBusy=0,gAgain=0,gPend=0,gWant=null,gFid=localStorage.getItem('tv.gfid')||'';
-const gcid=()=>GCLIENT||localStorage.getItem('tv.gcid')||'',gOn=()=>localStorage.getItem('tv.gon')==='1',gValid=()=>!!gTok&&Date.now()<gExp,GSCOPE='https://www.googleapis.com/auth/drive.appdata',GNAME='trading-vault.json';
-function gAuth(silent){if(!(window.google&&google.accounts&&google.accounts.oauth2)){gSt='err';gMsg='Google sign-in is blocked or still loading. Try again in a moment.';syncUI();return}
- if(!gcid()){syncOpen=true;if(S)R();return}
- gTC=gTC||google.accounts.oauth2.initTokenClient({client_id:gcid(),scope:GSCOPE,callback:r=>{if(r.error){gSt='re';gMsg='Not connected ('+r.error+')';syncUI();return}gTok=r.access_token;gExp=Date.now()+(r.expires_in-60)*1e3;localStorage.setItem('tv.gon','1');gSt='ok';gMsg='';if(gWant){const f=gWant;gWant=null;f()}else if(S)gSync();else gPend=1},error_callback:e=>{gSt='re';gMsg=e&&e.type==='popup_closed'?'Sign-in window was closed.':'Could not sign in to Google.';syncUI()}});
- gTC.requestAccessToken({})}
-async function gf(url,o={}){const r=await fetch(url,{...o,headers:{Authorization:'Bearer '+gTok,...(o.headers||{})}});if(r.status===401){gTok='';gSt='re';gMsg='Sign-in expired. Reconnect to keep syncing.';syncUI();throw new Error('auth')}if(!r.ok)throw new Error('Drive error '+r.status);return r}
-async function gFind(){const r=await gf('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q='+encodeURIComponent("name='"+GNAME+"'")+'&fields=files(id)'),j=await r.json();gFid=j.files&&j.files[0]?j.files[0].id:'';localStorage.setItem('tv.gfid',gFid);return gFid}
-async function gGet(){if(!gFid&&!await gFind())return null;try{return await(await gf('https://www.googleapis.com/drive/v3/files/'+gFid+'?alt=media')).text()}catch(e){if(/404/.test(e.message)){gFid='';return gGet()}throw e}}
-async function gPut(txt){if(!gFid)await gFind();if(gFid){await gf('https://www.googleapis.com/upload/drive/v3/files/'+gFid+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body:txt})}
- else{const b='tvb'+Date.now(),body=`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({name:GNAME,parents:['appDataFolder']})}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${txt}\r\n--${b}--`,r=await gf('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body});gFid=(await r.json()).id}localStorage.setItem('tv.gfid',gFid)}
-async function gPull(ro){let d=ro.d;if(!d){if(!PW)PW=prompt('Google Drive still has your old encrypted copy. Enter your old passphrase to read it:')||'';if(!PW)throw new Error('the old passphrase is needed to read the Drive copy');
- try{const k2=await derive(PW,ub(ro.s));d=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(ro.i)},k2,ub(ro.c))))}catch{PW='';throw new Error('that passphrase does not open the Drive copy')}}
+let syncOpen=false,PW='',gSt='idle',gMsg='',gT=null,gBusy=0,gAgain=0;
+const gurl=()=>localStorage.getItem('tv.gurl')||'',gkey=()=>localStorage.getItem('tv.gkey')||'',gOn=()=>!!(gurl()&&gkey()),
+ gCode=()=>'tvsync:'+btoa(unescape(encodeURIComponent(JSON.stringify([gurl(),gkey()]))));
+const SCRIPT_CODE=`// Trading Vault sync: keeps your vault as trading-vault.json in your Google Drive
+const SECRET = 'change-me-to-your-own-secret-word';
+const FILE = 'trading-vault.json';
+
+function doGet() { return out_({ ok: true, message: 'Trading Vault sync is running.' }); }
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const b = JSON.parse(e.postData.contents);
+    if (b.key !== SECRET) return out_({ error: 'bad key' });
+    const files = DriveApp.getFilesByName(FILE);
+    const f = files.hasNext() ? files.next() : null;
+    if (b.action === 'put') {
+      const txt = JSON.stringify(b.data);
+      if (f) f.setContent(txt); else DriveApp.createFile(FILE, txt, 'application/json');
+      return out_({ ok: true });
+    }
+    if (!f) return out_({ empty: true });
+    return out_({ data: JSON.parse(f.getBlob().getDataAsString()) });
+  } finally { lock.releaseLock(); }
+}
+
+function out_(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}`;
+async function gcall(body){const r=await fetch(gurl(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:gkey(),...body})});if(!r.ok)throw new Error('the link answered with error '+r.status);let j;try{j=await r.json()}catch{throw new Error('that link is not your sync script (it should end with /exec)')}if(j.error)throw new Error(j.error==='bad key'?'the secret word does not match the one in your script':j.error);return j}
+const gGet=async()=>{const j=await gcall({action:'get'});return j.data?JSON.stringify(j.data):null},gPut=txt=>gcall({action:'put',data:JSON.parse(txt)});
+async function gPull(ro){let d=ro.d;if(!d){if(!PW)PW=prompt('The cloud copy is still your old encrypted one. Enter your old passphrase to read it:')||'';if(!PW)throw new Error('the old passphrase is needed to read the cloud copy');
+ try{const k2=await derive(PW,ub(ro.s));d=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(ro.i)},k2,ub(ro.c))))}catch{PW='';throw new Error('that passphrase does not open the cloud copy')}}
  S=d;localStorage.setItem(P,JSON.stringify({v:2,ts:ro.ts||Date.now(),d}));localStorage.setItem('tv.glast',ro.ts||0);mig();$('#days').value=S.days;$('#base').value=S.base;R()}
-async function gSync(manual){if(!S)return;if(!gValid()){gSt='re';gMsg='Reconnect to keep syncing.';syncUI();return}if(gBusy){gAgain=1;return}gBusy=1;gSt='sync';syncUI();
+async function gSync(manual){if(!S||!gOn())return;if(gBusy){gAgain=1;return}gBusy=1;gSt='sync';syncUI();
  try{const loc=localStorage.getItem(P),lo=JSON.parse(loc),last=+localStorage.getItem('tv.glast')||0,txt=await gGet(),mark=t=>localStorage.setItem('tv.glast',t);
   if(!txt){await gPut(loc);mark(lo.ts||0)}
   else{const ro=JSON.parse(txt),lt=lo.ts||0,rt=ro.ts||0;
    if(rt===lt){if(!ro.d)await gPut(loc);mark(lt)}
    else if(rt>last&&lt<=last)await gPull(ro);
    else if(lt>last&&rt<=last){await gPut(loc);mark(lt)}
-   else if(confirm('Both this device and Google Drive have changes.\n\nOK = use the Google Drive version (replaces what is on this device)\nCancel = keep this device and overwrite Google Drive'))await gPull(ro);
+   else if(confirm('Both this device and your Google Drive file have changes.\n\nOK = use the Drive version (replaces what is on this device)\nCancel = keep this device and overwrite the Drive file'))await gPull(ro);
    else{await gPut(loc);mark(lt)}}
   gSt='ok';gMsg='Synced at '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
- catch(e){if(e.message!=='auth'){gSt='err';gMsg='Sync failed: '+e.message}}
+ catch(e){gSt='err';gMsg='Sync failed: '+e.message}
  gBusy=0;syncUI();if(gAgain){gAgain=0;gPushSoon()}}
-function gPushSoon(){if(!gOn())return;clearTimeout(gT);gT=setTimeout(()=>{if(gValid())gSync();else{gSt='re';gMsg='Reconnect to keep syncing.';syncUI()}},2500)}
-function gDisc(){try{if(gTok&&window.google)google.accounts.oauth2.revoke(gTok)}catch{}gTok='';gExp=0;gSt='idle';gMsg='';localStorage.removeItem('tv.gon');syncUI();if(syncOpen)R()}
-function gSaveId(){localStorage.setItem('tv.gcid',$('#gcid').value.trim());gTC=null;syncUI();R()}
-function syncClick(){if(!gcid()){syncOpen=true;R()}else if(!gOn()||!gValid())gAuth(false);else gSync(true)}
-function syncUI(){const on=gOn(),bad=gSt==='re'||gSt==='err',line=!gcid()?'Keep your data safe on Google Drive.':!on?'Not connected yet.':gSt==='sync'?'Syncing…':bad?gMsg:(gMsg||'Connected to Google Drive.'),e=$('#sync');
- if(e)e.innerHTML=`<div class="sp"><b>Cloud backup</b><span style="color:var(${bad?'--wn':on?'--ok':'--mu'})">${ic('cloud')}</span></div><div class="mu" style="margin:4px 0 8px">${esc(line)}</div>${!gcid()?`<button class="g" style="width:100%" onclick="syncOpen=true;R()">Set up Google Drive</button>`:!on||gSt==='re'?`<button style="width:100%" onclick="gAuth(false)">${on?'Reconnect':'Connect Google Drive'}</button>`:`<div class="row" style="margin:0"><button class="g" onclick="gSync(true)">${ic('sync')} Sync now</button><button class="g ib" title="Cloud backup settings" onclick="syncOpen=true;R()">${ic('cog')}</button></div>`}`;
- const b=$('#syncb');if(b){b.className='g ib'+(gSt==='sync'?' syncing':'');b.innerHTML=ic(gSt==='sync'?'sync':'cloud')+`<i class="sd" style="background:var(${bad?'--wn':on&&gSt==='ok'?'--ok':'--mu'})"></i>`;b.title=!gcid()?'Set up Google Drive backup':!on?'Connect Google Drive':bad?gMsg:gSt==='sync'?'Syncing…':(gMsg||'Connected')+' · click to sync now'}}
-function syncBox(){const on=gOn(),bad=gSt==='re'||gSt==='err';return `<div class="mbox card" style="max-width:760px"><div class="sp" style="margin-bottom:6px"><h3>Google Drive backup</h3><button class="g" onclick="closeM()">Close ✕</button></div>
- <p class="mu">Your vault is saved as a private file in a hidden app folder in your Google Drive, so it survives clearing your browser and works on every device. It is <b>not encrypted</b>: anyone who can sign in to your Google account can read it.</p>
- <div class="sh">Status</div><p class="mu" style="margin:0">${!gcid()?'Not set up yet.':!on?'Client ID saved. Not connected yet.':gSt==='sync'?'Syncing…':bad?esc(gMsg):esc(gMsg||'Connected to Google Drive.')}</p>
- <div class="row">${gcid()?(on?`<button onclick="gAuth(false)">${ic('cloud')} ${gSt==='re'?'Reconnect':'Connect again'}</button><button class="g" onclick="gSync(true)">${ic('sync')} Sync now</button><button class="d" onclick="gDisc()">Disconnect</button>`:`<button onclick="gAuth(false)">${ic('cloud')} Connect Google Drive</button>`):''}</div>
+function gPushSoon(){if(!gOn())return;clearTimeout(gT);gT=setTimeout(()=>gSync(),2500)}
+async function gSaveCfg(){let u=$('#gurl').value.trim(),k=$('#gkey').value.trim();
+ if(u.startsWith('tvsync:')){try{[u,k]=JSON.parse(decodeURIComponent(escape(atob(u.slice(7)))))}catch{gSt='err';gMsg='That setup code is not valid.';R();return}}
+ if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(u)){gSt='err';gMsg='Paste the Web app link from Google Apps Script. It starts with https://script.google.com/ and ends with /exec.';R();return}
+ if(!k){gSt='err';gMsg='Enter the secret word you put in the script.';R();return}
+ localStorage.setItem('tv.gurl',u);localStorage.setItem('tv.gkey',k);gSt='idle';gMsg='';await gSync(true);R()}
+function gDisc(){localStorage.removeItem('tv.gurl');localStorage.removeItem('tv.gkey');gSt='idle';gMsg='';syncUI();if(syncOpen)R()}
+function syncClick(){if(!gOn()){syncOpen=true;R()}else gSync(true)}
+function syncUI(){const on=gOn(),bad=gSt==='err',line=!on?'Keep your data safe in your Google Drive.':gSt==='sync'?'Syncing…':bad?gMsg:(gMsg||'Connected to your Drive.'),e=$('#sync');
+ if(e)e.innerHTML=`<div class="sp"><b>Cloud backup</b><span style="color:var(${bad?'--wn':on?'--ok':'--mu'})">${ic('cloud')}</span></div><div class="mu" style="margin:4px 0 8px">${esc(line)}</div>${!on?`<button class="g" style="width:100%" onclick="syncOpen=true;R()">Set up cloud backup</button>`:`<div class="row" style="margin:0"><button class="g" onclick="gSync(true)">${ic('sync')} Sync now</button><button class="g ib" title="Cloud backup settings" onclick="syncOpen=true;R()">${ic('cog')}</button></div>`}`;
+ const b=$('#syncb');if(b){b.className='g ib'+(gSt==='sync'?' syncing':'');b.innerHTML=ic(gSt==='sync'?'sync':'cloud')+`<i class="sd" style="background:var(${bad?'--wn':on&&gSt==='ok'?'--ok':'--mu'})"></i>`;b.title=!on?'Set up cloud backup':bad?gMsg:gSt==='sync'?'Syncing…':(gMsg||'Connected')+' · click to sync now'}}
+function syncBox(){const on=gOn(),bad=gSt==='err';return `<div class="mbox card" style="max-width:780px"><div class="sp" style="margin-bottom:6px"><h3>Cloud backup</h3><button class="g" onclick="closeM()">Close ✕</button></div>
+ <p class="mu">Your vault is saved as a normal file called <b>trading-vault.json</b> in your own Google Drive (My Drive) and kept up to date automatically. It is <b>not encrypted</b>: anyone who can open your Drive can read it. Drive usually keeps earlier versions of the file too, so a bad overwrite can be undone.</p>
+ <div class="sh">Status</div><p class="mu" style="margin:0">${bad?esc(gMsg):!on?'Not set up yet.':gSt==='sync'?'Syncing…':esc(gMsg||'Connected. Changes sync automatically.')}</p>
+ ${on?`<div class="row"><button onclick="gSync(true)">${ic('sync')} Sync now</button><button class="g" onclick="cp(this,gCode())">${ic('copy')} Copy setup code</button><button class="d" onclick="gDisc()">Disconnect</button></div><p class="mu">To use another device, press <b>Copy setup code</b> there, then paste it into the link box on that device. Keep the code private: it is the key to your data, so don't put it in your GitHub files.</p>`:''}
+ <div class="sh">${on?'Change connection':'Connect'}</div><div class="row" style="margin-top:0"><input id="gurl" placeholder="Web app link (https://script.google.com/…/exec) or a setup code" value="${esc(gurl())}" style="flex:3 1 300px"><input id="gkey" type="password" placeholder="Secret word" value="${esc(gkey())}"><button onclick="gSaveCfg()">Save &amp; connect</button></div>
  <div class="sh">Backup file</div><div class="row" style="margin-top:0"><button class="g" onclick="exp()">${ic('download')} Export backup</button><label class="btnl">Import backup<input type="file" hidden accept=".json" onchange="imp(this)"></label></div>
- <div class="sh">Google Client ID</div><div class="row" style="margin-top:0"><input id="gcid" value="${esc(GCLIENT||localStorage.getItem('tv.gcid')||'')}" placeholder="1234567890-abc123.apps.googleusercontent.com"${GCLIENT?' readonly':''}>${GCLIENT?'':'<button class="g" onclick="gSaveId()">Save</button>'}</div>
- <details style="margin-top:14px"${gcid()?'':' open'}><summary><b>One-time setup (about 5 minutes, free)</b></summary><ol class="mu" style="line-height:1.7;padding-left:20px"><li>Open <a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer">console.cloud.google.com</a> and create a project (any name).</li><li>Go to <b>APIs &amp; Services → Library</b>, search for <b>Google Drive API</b> and click <b>Enable</b>.</li><li>Go to the <b>OAuth consent screen</b> (Google Auth Platform): choose <b>External</b>, fill in an app name and your email, add the scope <code>.../auth/drive.appdata</code>, and add your own Google account under <b>Test users</b>.</li><li>Go to <b>Credentials → Create credentials → OAuth client ID</b> and choose <b>Web application</b>. Under <b>Authorized JavaScript origins</b> add your site address (for example <code>https://yourname.github.io</code>, no path), then create it.</li><li>Copy the <b>Client ID</b> and paste it above. To make every device know it, also paste it into <code>const GCLIENT=''</code> at the top of index.html.</li></ol></details></div>`}
+ <details style="margin-top:14px"${on?'':' open'}><summary><b>One-time setup (about 3 minutes, free)</b></summary><ol class="mu" style="line-height:1.7;padding-left:20px"><li>Open <a href="https://script.google.com/home" target="_blank" rel="noopener noreferrer">script.google.com</a> and click <b>New project</b>.</li><li>Delete the code in the editor and paste the script below. Change <code>change-me-to-your-own-secret-word</code> to a secret word of your own (letters and numbers, no spaces). You'll type the same word here.</li><li>Click <b>Deploy → New deployment</b>, choose the gear icon → <b>Web app</b>. Set <b>Execute as: Me</b> and <b>Who has access: Anyone</b>, then <b>Deploy</b>.</li><li>Google asks you to authorize: click <b>Authorize access</b>, pick your account, then <b>Advanced → Go to (project) → Allow</b>. It's your own script, so this is safe.</li><li>Copy the <b>Web app URL</b> (ends with /exec), paste it above with your secret word, and click <b>Save &amp; connect</b>.</li></ol>
+ <p class="mu">"Anyone" only means the link can be reached. Without your secret word it just answers "bad key".</p><div class="row" style="margin:0 0 6px"><button class="g" onclick="cp(this,SCRIPT_CODE)">${ic('copy')} Copy script</button></div><pre style="background:var(--c2);border:1px solid var(--line);border-radius:12px;padding:12px;overflow:auto;max-height:240px;font-size:12px;margin:0">${esc(SCRIPT_CODE)}</pre></details></div>`}
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;if(view==='trades'){tF='ACTIVE';tExpAll=true;tExp.clear()}tOpen=null;R()});
 
 const used=id=>S.files.filter(f=>f.acc===id).reduce((a,f)=>a+f.size,0),
