@@ -200,11 +200,17 @@ html[data-theme=dark] :is(button,.logo,.ddb:has(+.ddm:not([hidden])),input:focus
 
 .scv{overflow:visible}@media(max-width:1000px){.scv{overflow-x:auto}}
 .ltb td{padding:14px 10px}.ltb th{padding:10px}
-.ltb th:nth-child(2){width:260px}.ltb th:nth-child(3){width:130px}.ltb th:nth-child(4){width:220px}.ltb th:nth-child(5){width:170px}.ltb th:last-child{width:150px}
+.ltb th:nth-child(1){width:23%}.ltb th:nth-child(2){width:21%}.ltb th:nth-child(3){width:11%}.ltb th:nth-child(4){width:20%}.ltb th:nth-child(5){width:13%}.ltb th:nth-child(6){width:12%}
 .ltb .dd{min-width:0;width:100%}.ltb .ddb{height:38px;font-size:13.5px}.ltb input[type=date]{height:38px}
 .exl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .act{display:flex;gap:8px;justify-content:flex-end;align-items:center}.act>button{height:38px;padding:0 14px;display:inline-flex;align-items:center;gap:6px}.act>.ib{width:38px;min-width:38px;padding:0;justify-content:center}
-.ltb{width:100%}.ltb td:nth-child(3) .mu{white-space:nowrap}.ltb td:first-child{min-width:220px}
+.ltb{width:100%;table-layout:fixed}.ltb td{overflow-wrap:anywhere}.ltb td:nth-child(3) .mu{white-space:nowrap}
+
+@media(prefers-color-scheme:dark){:root{--bg:#111112;--card:#1b1b1d;--c2:#242426;--line:#2f2f32;--tx:#f0f0ec;--mu:#92928d;--ac:#c4f060;--ac2:#9bd13f;--acs:#2b3320;--ok:#6fd68f;--wn:#f2c35a;--er:#f0806c;--vid:#6fdc9c;--aud:#86b4ff;--sh:0 0 0 0 transparent;--onac:#15200a;color-scheme:dark}:root:not([data-theme=light]) :is(body){background:var(--bg)}:root:not([data-theme=light]) button.tab.on{background:var(--ac);color:var(--onac);border-color:transparent}:root:not([data-theme=light]) button.tab.on .tc2{background:#0003;color:var(--onac)}}
+html[data-theme=dark]{--bg:#111112;--card:#1b1b1d;--c2:#242426;--line:#2f2f32;--tx:#f0f0ec;--mu:#92928d;--ac:#c4f060;--ac2:#9bd13f;--acs:#2b3320;--ok:#6fd68f;--wn:#f2c35a;--er:#f0806c;--vid:#6fdc9c;--aud:#86b4ff;--sh:0 0 0 0 transparent;--onac:#15200a;color-scheme:dark}html[data-theme=dark] body{background:var(--bg)}html[data-theme=dark] button.tab.on{background:var(--ac);color:var(--onac);border-color:transparent}html[data-theme=dark] button.tab.on .tc2{background:#0003;color:var(--onac)}
+.ltd th:nth-child(1){width:32%}.ltd th:nth-child(2){width:24%}.ltd th:nth-child(3){width:12%}.ltd th:nth-child(4){width:14%}.ltd th:nth-child(5){width:18%}
+.act{flex-wrap:wrap}
+.ck{width:26px;height:26px;border-radius:50%;padding:0;display:inline-grid;place-items:center;background:var(--card);border:1.5px solid var(--er);color:var(--er);box-shadow:none;flex:none}.ck .i{margin:0;width:13px;height:13px}.ck:hover{background:var(--er);color:var(--card);filter:none}
 </style></head><body>
 <div id="lock" hidden><div class="card"><h2>One last time</h2><p class="mu">Trading Vault no longer uses a passphrase. Enter your old one once so your saved data can be unlocked and kept without it.</p>
 <input id="pw" type="password" placeholder="Old passphrase" autocomplete="off"><button style="width:100%;margin-top:6px" onclick="unlock()">Unlock and remove the passphrase</button><p id="lm" class="mu" style="color:var(--er)"></p></div></div>
@@ -363,7 +369,7 @@ function files(){const opts=S.accounts.map(a=>`<option value="${a.id}">${esc(a.e
  ${fTab==='del'?delTbl(L):`<div class="sc scv"><table class="ltb"><tr><th>Name</th><th>Account</th><th>Size</th><th>Expires</th><th>Custom expiry</th><th></th></tr>
  ${L.map(f=>`<tr><td><a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${hl(parse(f.name).show||f.name)}</a>${chips(f)}</td>
  <td>${dsel('fa_'+f.id,f.acc,S.accounts.map(a=>[a.id,a.email]),v=>setF(f.id,'acc',v))}<div class="mu">${hl(accOf(f.acc)?.browser||'')}</div></td>
- <td><b>${fb(f.size)}</b><div class="mu">Created ${dt(f.mdate)}</div></td><td><div class="exl"><b>${dt(exd(f))}</b> ${badge(f)}</div><div class="mu">${f.custom?'custom date':'from '+(S.base!=='added'&&f.mdate?'MEGA date':'date added')}</div>${delBtn(f)}</td>
+ <td><b>${fb(f.size)}</b><div class="mu">Created ${dt(f.mdate)}</div></td><td><div class="exl" title="${f.custom?'Custom date':'From '+(S.base!=='added'&&f.mdate?'MEGA date':'date added')}"><b>${dt(exd(f))}</b>${badge(f)}${ckBtn(f)}</div></td>
  <td><input type="date" value="${f.custom||''}" onchange="setF('${f.id}','custom',this.value)"></td>
  <td><div class="act"><button class="g ib" title="Copy MEGA link" onclick="cpF(this,'${f.id}')">${ic('copy')}</button><button class="g ib" title="Re-read folder contents" onclick="refF('${f.id}')">${ic('refresh')}</button><button class="d ib" title="Remove from list" onclick="delF('${f.id}')">${ic('x')}</button></div></td></tr>`).join('')||'<tr><td colspan="6" class="mu">No links yet.</td></tr>'}</table></div>`}</div>`}
 async function setF(id,k,v){S.files.find(f=>f.id===id)[k]=v;await save();R()}
@@ -500,10 +506,11 @@ const MONTHS=['January','February','March','April','May','June','July','August',
  impBox=()=>`<div class="mbox card" style="max-width:640px"><div class="sp" style="margin-bottom:8px"><h3>Paste from my old spreadsheet</h3><button class="g" onclick="closeM()">Close ✕</button></div><p class="mu">Copy the rows in Sheets (same 12 columns, same order) and paste. Dates are read as DD/MM/YYYY.</p><textarea id="imp" rows="8" style="width:100%"></textarea><div class="row"><button onclick="impT()">Import rows</button><span id="im" class="mu"></span></div></div>`;
 function expCol(d){return `hsl(${Math.max(0,Math.min(140,d*20))} 65% 44%)`}
 function expSty(d){const c=expCol(d);return `background:color-mix(in srgb,${c} 20%,transparent);color:color-mix(in srgb,${c} 78%,var(--tx))`}
+function ckBtn(f){return f.deleted||left(f)>0?'':`<button class="ck" title="Confirm deleted" onclick="markDel('${f.id}')">${ic('check')}</button>`}
 function delBtn(f){return f.deleted||left(f)>0?'':`<div><button class="g sm" onclick="markDel('${f.id}')">${ic('check')} Confirm deleted</button></div>`}
 async function markDel(id){if(!confirm('Confirm this link was deleted on MEGA? It moves to "Deleted links" but stays on its trade.'))return;const f=fileOf(id);f.deleted=true;f.delAt=Date.now();await save();R()}
 async function restF(id){const f=fileOf(id);delete f.deleted;delete f.delAt;await save();R()}
-function delTbl(L){return `<div class="sc"><table class="ltb"><tr><th>Name</th><th>Account</th><th>Size</th><th>Deleted on</th><th></th></tr>${L.map(f=>`<tr><td><b>${hl(parse(f.name).show||f.name)}</b>${chips(f)}</td><td>${esc(accOf(f.acc)?.email||'')}<div class="mu">${hl(accOf(f.acc)?.browser||'')}</div></td><td>${fb(f.size)}</td><td>${dt(f.delAt)}</td><td><div class="act"><button class="g" onclick="restF('${f.id}')">${ic('refresh')} Restore</button><button class="d ib" title="Remove from list" onclick="delF('${f.id}')">${ic('x')}</button></div></td></tr>`).join('')||'<tr><td colspan="5" class="mu">No deleted links yet. Links you confirm as deleted show up here.</td></tr>'}</table></div>`}
+function delTbl(L){return `<div class="sc"><table class="ltb ltd"><tr><th>Name</th><th>Account</th><th>Size</th><th>Deleted on</th><th></th></tr>${L.map(f=>`<tr><td><b>${hl(parse(f.name).show||f.name)}</b>${chips(f)}</td><td>${esc(accOf(f.acc)?.email||'')}<div class="mu">${hl(accOf(f.acc)?.browser||'')}</div></td><td>${fb(f.size)}</td><td>${dt(f.delAt)}</td><td><div class="act"><button class="g" onclick="restF('${f.id}')">${ic('refresh')} Restore</button><button class="d ib" title="Remove from list" onclick="delF('${f.id}')">${ic('x')}</button></div></td></tr>`).join('')||'<tr><td colspan="5" class="mu">No deleted links yet. Links you confirm as deleted show up here.</td></tr>'}</table></div>`}
 function expIn(y,m){const o={};S.files.forEach(f=>{if(f.deleted)return;const d=new Date(exd(f));if(d.getFullYear()===y&&d.getMonth()===m)(o[d.getDate()]=o[d.getDate()]||[]).push(f)});return o}
 function calNav(n){calMo+=n;if(calMo<0){calMo=11;calY--}else if(calMo>11){calMo=0;calY++}calSel=null;R()}
 function calToday(){const n=new Date();calY=n.getFullYear();calMo=n.getMonth();calSel=null;R()}
